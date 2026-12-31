@@ -242,3 +242,13 @@ test('Hero preview faithfully mirrors real omawarden-app shell structure', () =>
     assert.match(html, /Recovery Codes — Infra/);
   }
 });
+
+test('dist/index.html and dist/zh/index.html include Microsoft Clarity analytics with localhost and privacy guards', () => {
+  for (const file of ['index.html', 'zh/index.html']) {
+    const html = readDist(file);
+    assert.match(html, /https:\/\/www\.clarity\.ms\/tag\//);
+    assert.match(html, /101h4dsat10/);
+    assert.match(html, /doNotTrack/);
+    assert.match(html, /globalPrivacyControl/);
+  }
+});

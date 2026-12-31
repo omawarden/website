@@ -62,4 +62,20 @@ test.describe('Omawarden website bootstrap shell', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
+
+  test('does not send requests to clarity.ms on localhost/127.0.0.1 preview', async ({ page }) => {
+    const clarityRequests = [];
+    page.on('request', (req) => {
+      if (req.url().includes('clarity.ms')) {
+        clarityRequests.push(req.url());
+      }
+    });
+
+    await page.goto('/');
+    await page.getByTestId('theme-toggle').click();
+    await page.getByTestId('lang-zh').click();
+    await expect(page).toHaveURL(/\/zh\/$/);
+
+    expect(clarityRequests).toEqual([]);
+  });
 });
