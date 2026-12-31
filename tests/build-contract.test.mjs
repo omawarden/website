@@ -231,7 +231,7 @@ test('Hero preview faithfully mirrors real omawarden-app shell structure', () =>
   for (const file of ['index.html', 'zh/index.html']) {
     const html = readDist(file);
     assert.match(html, /Vault Items/);
-    assert.match(html, /Engine 0\.7\.0/);
+    assert.match(html, /Engine 0\.22\.0/);
     assert.match(html, /Secure Notes/);
     assert.match(html, /Identities/);
     assert.match(html, /Actions/);

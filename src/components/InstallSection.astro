@@ -10,11 +10,16 @@ const { locale } = Astro.props;
 const t = installCopy[locale];
 const releasesUrl = 'https://github.com/omawarden/omawarden-app/releases/latest';
 const prereqUrl = 'https://github.com/omawarden/omawarden-app#prerequisites';
+const macosArmDmgUrl =
+  'https://github.com/omawarden/omawarden-app/releases/download/v0.8.0/omawarden-app-0.8.0-aarch64-apple-darwin.dmg';
+const macosX86DmgUrl =
+  'https://github.com/omawarden/omawarden-app/releases/download/v0.8.0/omawarden-app-0.8.0-x86_64-apple-darwin.dmg';
 
-const paruCmd = 'paru -S omawarden-app-git-bin';
-const yayCmd = 'yay -S omawarden-app-git-bin';
+const paruCmd = 'paru -S omawarden-app-bin';
+const yayCmd = 'yay -S omawarden-app-bin';
 const appImageCmd = 'chmod +x omawarden-app-*.AppImage && ./omawarden-app-*.AppImage';
 const tarballCmd = 'tar -xzf omawarden-app-*.tar.gz && ./omawarden-app-*/Omawarden';
+const xattrCmd = 'xattr -cr /Applications/Omawarden.app';
 const xcodeCmd = 'xcode-select --install';
 const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd omawarden-app';
 ---
@@ -219,11 +224,66 @@ const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd
         data-os-panel="macos"
         hidden
       >
-        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-          <div class="grid gap-8 lg:grid-cols-2">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="text-xl font-semibold text-[var(--text-primary)]">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- Primary: .dmg Installer -->
+          <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="min-w-0 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-semibold text-[var(--text-primary)]">
+                  {t.macos.dmgTitle}
+                </h3>
+                <span class="rounded border border-[var(--accent-green)]/30 bg-[var(--accent-green)]/10 px-2.5 py-0.5 text-xs font-medium text-[var(--accent-green)]">
+                  {t.macos.dmgBadge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.macos.dmgDescription}
+              </p>
+
+              <div class="space-y-2.5 pt-1">
+                <a
+                  href={macosArmDmgUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+                >
+                  <span>{t.macos.arm64Label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={macosX86DmgUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/40 hover:text-[var(--accent-primary)]"
+                >
+                  <span>{t.macos.x86Label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <CommandCopyBlock
+                label={t.macos.xattrCmdLabel}
+                command={xattrCmd}
+                testId="copy-macos-xattr"
+                ariaLabel={locale === 'zh' ? '复制移除隔离属性命令' : 'Copy Gatekeeper quarantine removal command'}
+                copyLabel={t.copyLabel}
+                copiedLabel={t.copiedLabel}
+                labelClass="text-xs font-medium text-[var(--text-muted)]"
+                containerClass="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
+              />
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+              {t.macos.gatekeeperNote}
+            </p>
+          </article>
+
+          <!-- Secondary: Build from source -->
+          <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="min-w-0 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-semibold text-[var(--text-primary)]">
                   {t.macos.title}
                 </h3>
                 <span class="rounded border border-[var(--accent-amber)]/40 bg-[var(--accent-amber)]/10 px-2.5 py-0.5 text-xs font-medium text-[var(--accent-amber)]">
@@ -235,7 +295,7 @@ const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd
                 {t.macos.description}
               </p>
 
-              <div class="space-y-2 pt-2">
+              <div class="space-y-2">
                 <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {t.macos.prereqTitle}
                 </p>
@@ -248,9 +308,7 @@ const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd
                   ))}
                 </ul>
               </div>
-            </div>
 
-            <div class="flex min-w-0 flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <CommandCopyBlock
                   label={t.macos.xcodeCmdLabel}
@@ -273,20 +331,20 @@ const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd
                   containerClass="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
                 />
               </div>
-
-              <div class="pt-2">
-                <a
-                  href={prereqUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-primary)] transition-opacity hover:opacity-90"
-                >
-                  <span>{t.macos.cta}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
             </div>
-          </div>
+
+            <div class="pt-4">
+              <a
+                href={prereqUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/40 hover:text-[var(--accent-primary)]"
+              >
+                <span>{t.macos.cta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </div>

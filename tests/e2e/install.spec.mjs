@@ -22,13 +22,13 @@ test.describe('Download & Install section (#install)', () => {
 
     const linuxPanel = installSection.getByTestId('install-panel-linux');
     await expect(linuxPanel).toBeVisible();
-    await expect(linuxPanel).toContainText('paru -S omawarden-app-git-bin');
-    await expect(linuxPanel).toContainText('yay -S omawarden-app-git-bin');
+    await expect(linuxPanel).toContainText('paru -S omawarden-app-bin');
+    await expect(linuxPanel).toContainText('yay -S omawarden-app-bin');
     await expect(linuxPanel).toContainText('AppImage');
     await expect(linuxPanel).toContainText('x86_64');
     await expect(linuxPanel).toContainText('aarch64');
     await expect(linuxPanel).toContainText('.tar.gz');
-    await expect(linuxPanel).toContainText('v0.7.0');
+    await expect(linuxPanel).toContainText('v0.8.0');
 
     const releaseLinks = linuxPanel.locator('a[href="https://github.com/omawarden/omawarden-app/releases/latest"]');
     expect(await releaseLinks.count()).toBeGreaterThanOrEqual(2);
@@ -41,7 +41,7 @@ test.describe('Download & Install section (#install)', () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test('switches to macOS tab on / and shows Build from source (macOS 14+) without .dmg links', async ({ page }) => {
+  test('switches to macOS tab on / and shows .dmg installers with xattr guidance and source build fallback', async ({ page }) => {
     await page.goto('/');
 
     const installSection = page.locator('#install');
@@ -57,6 +57,10 @@ test.describe('Download & Install section (#install)', () => {
     await expect(macosPanel).toBeVisible();
     await expect(installSection.getByTestId('install-panel-linux')).toBeHidden();
 
+    await expect(macosPanel).toContainText('Disk Image (.dmg)');
+    await expect(macosPanel).toContainText('v0.8.0');
+    await expect(macosPanel).toContainText('xattr -cr /Applications/Omawarden.app');
+    await expect(macosPanel.getByTestId('copy-macos-xattr')).toBeVisible();
     await expect(macosPanel).toContainText('Build from source (macOS 14+)');
     await expect(macosPanel).toContainText('xcode-select --install');
     await expect(macosPanel).toContainText('Rust');
@@ -66,7 +70,7 @@ test.describe('Download & Install section (#install)', () => {
     ).toBeVisible();
 
     const dmgLinks = macosPanel.locator('a[href$=".dmg"]');
-    expect(await dmgLinks.count()).toBe(0);
+    expect(await dmgLinks.count()).toBe(2);
   });
 
   test('auto-selects macOS tab when platform/userAgent is macOS', async ({ page }) => {
@@ -96,16 +100,19 @@ test.describe('Download & Install section (#install)', () => {
 
     const linuxPanel = installSection.getByTestId('install-panel-linux');
     await expect(linuxPanel).toBeVisible();
-    await expect(linuxPanel).toContainText('paru -S omawarden-app-git-bin');
+    await expect(linuxPanel).toContainText('paru -S omawarden-app-bin');
     await expect(linuxPanel).toContainText('AppImage');
     await expect(linuxPanel).toContainText('.tar.gz');
 
     await installSection.getByRole('tab', { name: /macOS/i }).click();
     const macosPanel = installSection.getByTestId('install-panel-macos');
     await expect(macosPanel).toBeVisible();
+    await expect(macosPanel).toContainText('磁盘映像 (.dmg)');
+    await expect(macosPanel).toContainText('xattr -cr /Applications/Omawarden.app');
     await expect(macosPanel).toContainText('从源码构建');
     await expect(macosPanel).toContainText('macOS 14+');
     await expect(macosPanel).toContainText('xcode-select --install');
+    expect(await macosPanel.locator('a[href$=".dmg"]').count()).toBe(2);
   });
 
   test('copy button copies exact command and shows visual copied feedback', async ({ page }) => {
@@ -131,7 +138,7 @@ test.describe('Download & Install section (#install)', () => {
     await copyParuBtn.click();
 
     const copiedText = await page.evaluate(() => window.__copiedText);
-    expect(copiedText).toBe('paru -S omawarden-app-git-bin');
+    expect(copiedText).toBe('paru -S omawarden-app-bin');
     await expect(copyParuBtn).toHaveAttribute('data-copied', 'true');
     await expect(copyParuBtn).toContainText('Copied');
 

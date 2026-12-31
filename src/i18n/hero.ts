@@ -56,7 +56,7 @@ export interface HeroCopy {
 
 export const HERO_COPY: Record<Locale, HeroCopy> = {
   en: {
-    badge: 'v0.7.0 · Early-stage / Alpha',
+    badge: 'v0.8.0 · Early-stage / Alpha',
     title: 'Omawarden App',
     tagline: 'Zero-knowledge Bitwarden desktop client, built in Rust.',
     subtitle:
@@ -65,7 +65,7 @@ export const HERO_COPY: Record<Locale, HeroCopy> = {
     ctaGithub: 'View on GitHub',
     alphaLabel: 'Early-stage / Alpha',
     alphaBody:
-      'Under active development (v0.7.0). APIs, storage formats, and UI may change without notice. Keep independent backups and do not use it as the sole copy of critical credentials.',
+      'Under active development (v0.8.0). APIs, storage formats, and UI may change without notice. Keep independent backups and do not use it as the sole copy of critical credentials.',
     previewGuideText: 'Interactive preview — click items or tabs to explore',
     previewGuideDismiss: 'Dismiss interactive preview guide',
     preview: {
@@ -75,7 +75,7 @@ export const HERO_COPY: Record<Locale, HeroCopy> = {
       vaultsHeading: 'Vaults',
       foldersHeading: 'Folders',
       vaultItemsHeading: 'Vault Items',
-      engineStatus: 'Engine 0.7.0',
+      engineStatus: 'Engine 0.22.0',
       daemonVersion: 'Synced Today',
       vaultViews: [
         { id: 'all', label: 'All Items', count: 6, icon: 'layers' },
@@ -131,7 +131,7 @@ export const HERO_COPY: Record<Locale, HeroCopy> = {
     },
   },
   zh: {
-    badge: 'v0.7.0 · 早期阶段 / Alpha',
+    badge: 'v0.8.0 · 早期阶段 / Alpha',
     title: 'Omawarden App',
     tagline: '零知识 Bitwarden 桌面客户端，纯 Rust 引擎驱动。',
     subtitle:
@@ -140,7 +140,7 @@ export const HERO_COPY: Record<Locale, HeroCopy> = {
     ctaGithub: '查看 GitHub',
     alphaLabel: '早期阶段 / Alpha',
     alphaBody:
-      '当前处于活跃开发期 (v0.7.0)，API、存储格式与界面可能随时变更。请保留独立备份，切勿将其作为重要凭据的唯一存储副本。',
+      '当前处于活跃开发期 (v0.8.0)，API、存储格式与界面可能随时变更。请保留独立备份，切勿将其作为重要凭据的唯一存储副本。',
     previewGuideText: '可交互预览 — 点击条目或分类标签体验',
     previewGuideDismiss: '关闭交互引导提示',
     preview: {
@@ -150,7 +150,7 @@ export const HERO_COPY: Record<Locale, HeroCopy> = {
       vaultsHeading: 'Vaults',
       foldersHeading: 'Folders',
       vaultItemsHeading: 'Vault Items',
-      engineStatus: 'Engine 0.7.0',
+      engineStatus: 'Engine 0.22.0',
       daemonVersion: 'Synced Today',
       vaultViews: [
         { id: 'all', label: 'All Items', count: 6, icon: 'layers' },
