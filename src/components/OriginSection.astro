@@ -1,0 +1,375 @@
+---
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      eyebrow: 'ORIGIN',
+      heading: '为什么叫 Omawarden？',
+      subtitle:
+        '起因是官方 Bitwarden 客户端笨重且资源占用高，而 Omarchy 缺少好用的原生客户端；从 Overlay 起步后一路用纯 Rust 重写引擎，顺其自然便合并定名为 Omawarden。',
+      leftTopTitle: 'Omarchy',
+      leftTopSub: '从 Overlay 桌面插件起步',
+      leftTopToken: 'Oma-',
+      leftBottomTitle: 'Bitwarden',
+      leftBottomSub: '告别笨重客户端 · 兼容 Vaultwarden',
+      leftBottomToken: '-warden',
+      centerTitle: 'Pure Rust',
+      centerSub: '重写引擎与守护进程',
+      rightTitle: 'Omawarden',
+      rightSub: 'App · CLI · Overlay',
+      ariaLabel: 'Omarchy 与 Bitwarden 经纯 Rust 引擎演进合并为 Omawarden 的动画示意图',
+    }
+  : {
+      eyebrow: 'ORIGIN',
+      heading: 'Why the name Omawarden?',
+      subtitle:
+        'Official Bitwarden felt bloated and resource-heavy while Omarchy lacked a native client. Starting from Overlay and rewriting the engine in pure Rust, the name Omawarden came naturally.',
+      leftTopTitle: 'Omarchy',
+      leftTopSub: 'Started with Overlay plugin',
+      leftTopToken: 'Oma-',
+      leftBottomTitle: 'Bitwarden',
+      leftBottomSub: 'Replacing bloated client · Vaultwarden',
+      leftBottomToken: '-warden',
+      centerTitle: 'Pure Rust',
+      centerSub: 'Native engine & daemon',
+      rightTitle: 'Omawarden',
+      rightSub: 'App · CLI · Overlay',
+      ariaLabel: 'Animated diagram showing Omarchy and Bitwarden converging via Pure Rust into Omawarden',
+    };
+---
+
+<section id="origin" data-testid="origin-section" class="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl space-y-3">
+      <p class="font-mono text-xs font-semibold tracking-wider text-[var(--accent-primary)] uppercase">
+        {copy.eyebrow}
+      </p>
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {copy.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <div
+      id="origin-diagram-card"
+      class="mt-10 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-8"
+    >
+      <svg
+        id="origin-flow-svg"
+        viewBox="0 0 960 320"
+        class="h-auto w-full select-none"
+        role="img"
+        aria-label={copy.ariaLabel}
+      >
+        <defs>
+          <pattern id="origin-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--border-subtle)" stroke-width="0.6" opacity="0.45" />
+          </pattern>
+
+          <linearGradient id="origin-grad-top" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent-primary)" />
+            <stop offset="100%" stop-color="var(--accent-green)" />
+          </linearGradient>
+
+          <linearGradient id="origin-grad-bottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent-secondary)" />
+            <stop offset="100%" stop-color="var(--accent-green)" />
+          </linearGradient>
+
+          <linearGradient id="origin-grad-out" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent-green)" />
+            <stop offset="100%" stop-color="var(--accent-primary)" />
+          </linearGradient>
+        </defs>
+
+        <!-- Subtle engineering dot/grid backdrop -->
+        <rect x="0" y="0" width="960" height="320" rx="8" fill="url(#origin-grid)" />
+
+        <!-- Base static guide tracks -->
+        <path
+          d="M 250 86 C 350 86, 360 160, 446 160"
+          fill="none"
+          stroke="var(--border-subtle)"
+          stroke-width="2"
+          stroke-dasharray="4 4"
+        />
+        <path
+          d="M 250 234 C 350 234, 360 160, 446 160"
+          fill="none"
+          stroke="var(--border-subtle)"
+          stroke-width="2"
+          stroke-dasharray="4 4"
+        />
+        <path
+          d="M 578 160 L 690 160"
+          fill="none"
+          stroke="var(--border-subtle)"
+          stroke-width="2"
+          stroke-dasharray="4 4"
+        />
+
+        <!-- Animated drawn paths -->
+        <path
+          id="origin-path-top"
+          class="origin-draw-path"
+          d="M 250 86 C 350 86, 360 160, 446 160"
+          fill="none"
+          stroke="url(#origin-grad-top)"
+          stroke-width="2.75"
+          stroke-linecap="round"
+          pathLength="1"
+        />
+        <path
+          id="origin-path-bottom"
+          class="origin-draw-path"
+          d="M 250 234 C 350 234, 360 160, 446 160"
+          fill="none"
+          stroke="url(#origin-grad-bottom)"
+          stroke-width="2.75"
+          stroke-linecap="round"
+          pathLength="1"
+        />
+        <path
+          id="origin-path-out"
+          class="origin-draw-path origin-draw-path-out"
+          d="M 578 160 L 690 160"
+          fill="none"
+          stroke="url(#origin-grad-out)"
+          stroke-width="3"
+          stroke-linecap="round"
+          pathLength="1"
+        />
+
+        <!-- Flowing token pills along the curves -->
+        <g class="origin-packet-top">
+          <rect x="-26" y="-12" width="52" height="24" rx="12" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" fill="var(--accent-primary)" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+            {copy.leftTopToken}
+          </text>
+        </g>
+
+        <g class="origin-packet-bottom">
+          <rect x="-32" y="-12" width="64" height="24" rx="12" fill="var(--bg-primary)" stroke="var(--accent-secondary)" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" fill="var(--accent-secondary)" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+            {copy.leftBottomToken}
+          </text>
+        </g>
+
+        <g class="origin-packet-out">
+          <circle cx="0" cy="0" r="5" fill="var(--accent-primary)" />
+          <circle cx="0" cy="0" r="9" fill="var(--accent-primary)" opacity="0.25" />
+        </g>
+
+        <!-- Left Top Node: Omarchy -->
+        <g transform="translate(30, 44)">
+          <rect x="0" y="0" width="220" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-opacity="0.55" stroke-width="1.5" />
+          <circle cx="24" cy="28" r="5" fill="var(--accent-primary)" />
+          <text x="38" y="33" fill="var(--text-primary)" font-size="16" font-weight="700" font-family="system-ui, sans-serif">
+            <tspan fill="var(--accent-primary)">Oma</tspan>rchy
+          </text>
+          <text x="20" y="58" fill="var(--text-secondary)" font-size="12" font-family="system-ui, sans-serif">
+            {copy.leftTopSub}
+          </text>
+        </g>
+
+        <!-- Left Bottom Node: Bitwarden -->
+        <g transform="translate(30, 192)">
+          <rect x="0" y="0" width="220" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-secondary)" stroke-opacity="0.55" stroke-width="1.5" />
+          <circle cx="24" cy="28" r="5" fill="var(--accent-secondary)" />
+          <text x="38" y="33" fill="var(--text-primary)" font-size="16" font-weight="700" font-family="system-ui, sans-serif">
+            Bit<tspan fill="var(--accent-secondary)">warden</tspan>
+          </text>
+          <text x="20" y="58" fill="var(--text-secondary)" font-size="12" font-family="system-ui, sans-serif">
+            {copy.leftBottomSub}
+          </text>
+        </g>
+
+        <!-- Center Convergence Node: Pure Rust -->
+        <g class="origin-center-node" transform="translate(446, 118)">
+          <rect x="0" y="0" width="132" height="84" rx="14" fill="var(--bg-primary)" stroke="var(--accent-green)" stroke-width="1.75" />
+          <text x="66" y="37" text-anchor="middle" fill="var(--accent-green)" font-family="ui-monospace, monospace" font-size="14" font-weight="700">
+            {copy.centerTitle}
+          </text>
+          <text x="66" y="58" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" font-family="system-ui, sans-serif">
+            {copy.centerSub}
+          </text>
+        </g>
+
+        <!-- Right Output Node: Omawarden -->
+        <g class="origin-result-node" transform="translate(690, 108)">
+          <rect x="0" y="0" width="240" height="104" rx="14" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-width="2" />
+          <image href="/favicon.svg" x="18" y="24" width="56" height="56" />
+          <text x="88" y="47" fill="var(--text-primary)" font-size="20" font-weight="800" font-family="system-ui, sans-serif">
+            <tspan fill="var(--accent-primary)">Oma</tspan><tspan fill="var(--accent-secondary)">warden</tspan>
+          </text>
+          <text x="88" y="70" fill="var(--text-secondary)" font-family="ui-monospace, monospace" font-size="12">
+            {copy.rightSub}
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .origin-draw-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .origin-packet-top {
+    offset-path: path('M 250 86 C 350 86, 360 160, 446 160');
+    offset-distance: 50%;
+    opacity: 0;
+  }
+
+  .origin-packet-bottom {
+    offset-path: path('M 250 234 C 350 234, 360 160, 446 160');
+    offset-distance: 50%;
+    opacity: 0;
+  }
+
+  .origin-packet-out {
+    offset-path: path('M 578 160 L 690 160');
+    offset-distance: 50%;
+    opacity: 0;
+  }
+
+  #origin-diagram-card.is-playing .origin-draw-path {
+    animation: origin-line-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #origin-diagram-card.is-playing .origin-draw-path-out {
+    stroke-dashoffset: 1;
+    animation: origin-line-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+  }
+
+  #origin-diagram-card.is-playing .origin-packet-top,
+  #origin-diagram-card.is-playing .origin-packet-bottom {
+    animation: origin-flow-in 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  #origin-diagram-card.is-playing .origin-packet-out {
+    animation: origin-flow-out 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  #origin-diagram-card.is-playing .origin-result-node {
+    animation: origin-node-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes origin-line-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes origin-flow-in {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    48% {
+      offset-distance: 100%;
+      opacity: 1;
+    }
+    55%,
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes origin-flow-out {
+    0%,
+    48% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    56% {
+      opacity: 1;
+    }
+    90% {
+      offset-distance: 100%;
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes origin-node-pulse {
+    0%,
+    80%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    90% {
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent-primary) 35%, transparent));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #origin-diagram-card.is-playing .origin-draw-path,
+    #origin-diagram-card.is-playing .origin-draw-path-out,
+    #origin-diagram-card.is-playing .origin-packet-top,
+    #origin-diagram-card.is-playing .origin-packet-bottom,
+    #origin-diagram-card.is-playing .origin-packet-out,
+    #origin-diagram-card.is-playing .origin-result-node {
+      animation: none !important;
+    }
+    .origin-draw-path,
+    .origin-draw-path-out {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var card = document.getElementById('origin-diagram-card');
+    if (!card) return;
+
+    var prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function play() {
+      if (prefersReduced) return;
+      card.classList.remove('is-playing');
+      void card.offsetWidth;
+      card.classList.add('is-playing');
+    }
+
+    if ('IntersectionObserver' in window && !prefersReduced) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              play();
+              observer.disconnect();
+              break;
+            }
+          }
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(card);
+    } else if (!prefersReduced) {
+      play();
+    }
+  })();
+</script>
