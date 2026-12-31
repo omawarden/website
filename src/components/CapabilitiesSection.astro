@@ -1,0 +1,152 @@
+---
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      eyebrow: 'CAPABILITIES',
+      heading: '核心能力',
+      subtitle:
+        '围绕 Omawarden App 与 Omawarden Engine 构建的日常安全工作流，从实时验证码到系统级密钥保护。',
+      items: [
+        {
+          tag: 'TOTP',
+          title: '实时 TOTP 验证码',
+          description:
+            '为 Login 条目实时计算 TOTP 一次性密码，附带剩余有效期倒计时与一键复制。',
+          detail: '30s 周期 · 剩余秒数指示',
+        },
+        {
+          tag: 'ENTROPY',
+          title: 'Password Generator 与 Passphrase',
+          description:
+            '内置 Password Generator 与 EFF Diceware Passphrase 生成器，支持严格长度、词数校验与熵值展示。',
+          detail: 'OS 熵源 · EFF Diceware 词表',
+        },
+        {
+          tag: 'OPENSSH',
+          title: 'SSH Key 管理与 Agent 审批',
+          description:
+            '生成、导入并预览 SSH Key，写入 Vault 或导出至 ~/.ssh，并在客户端签名时弹出 SSH Agent 审批提示。',
+          detail: 'Type 5 密钥 · 指纹与签名确认',
+        },
+        {
+          tag: 'AUTH',
+          title: 'Quick Unlock 快速解锁',
+          description:
+            '通过系统认证重新打开软锁定的 Vault：Linux 使用 Polkit (pkcheck)，macOS 使用 Touch ID 与系统密码。',
+          detail: 'Linux Polkit · macOS Touch ID',
+        },
+        {
+          tag: 'TTL',
+          title: 'Clipboard Guard 自动清理',
+          description:
+            '通过平台剪贴板适配器标记敏感复制内容，并在可配置的 TTL 到期后自动撤销与清空。',
+          detail: 'wl-clipboard · macOS Pasteboard',
+        },
+        {
+          tag: 'THEMES',
+          title: 'WCAG 2.1 对比度感知主题',
+          description:
+            '原生内置 Tokyo Night Dark 与 Catppuccin Latte Light 双主题，兼顾长时间阅读舒适度与可访问性。',
+          detail: 'Tokyo Night · Catppuccin Latte',
+        },
+      ],
+    }
+  : {
+      eyebrow: 'CAPABILITIES',
+      heading: 'Core Capabilities',
+      subtitle:
+        'Everyday security workflows built into Omawarden App and Omawarden Engine—from live TOTP codes to OS-backed key protection.',
+      items: [
+        {
+          tag: 'TOTP',
+          title: 'Live TOTP Codes',
+          description:
+            'Real-time TOTP generation for Login ciphers with remaining-validity countdown feedback and one-click copy.',
+          detail: '30s window · live countdown',
+        },
+        {
+          tag: 'ENTROPY',
+          title: 'Password & EFF Diceware Generators',
+          description:
+            'Cryptographic Password Generator and EFF Diceware Passphrase generator with strict length/word-count validation and entropy display.',
+          detail: 'OS entropy · EFF wordlist',
+        },
+        {
+          tag: 'OPENSSH',
+          title: 'SSH Key & SSH Agent Approval',
+          description:
+            'Generate, import, and preview SSH Key ciphers, save to your Vault or export to ~/.ssh, with interactive SSH Agent signing-approval prompts.',
+          detail: 'Type 5 keys · signing confirmation',
+        },
+        {
+          tag: 'AUTH',
+          title: 'Quick Unlock',
+          description:
+            'Re-open a soft-locked Vault via system authentication without re-typing your Master Password—Polkit on Linux and Touch ID on macOS.',
+          detail: 'Linux Polkit · macOS Touch ID',
+        },
+        {
+          tag: 'TTL',
+          title: 'Clipboard Guard',
+          description:
+            'Sensitive-copy handling through the platform clipboard provider with automatic TTL clearing and revocation.',
+          detail: 'wl-clipboard · macOS Pasteboard',
+        },
+        {
+          tag: 'THEMES',
+          title: 'Tokyo Night & Catppuccin Latte',
+          description:
+            'WCAG 2.1 contrast-aware Tokyo Night Dark and Catppuccin Latte Light themes shared across the desktop client and this site.',
+          detail: 'Tokyo Night Dark · Catppuccin Latte Light',
+        },
+      ],
+    };
+---
+
+<section id="features" class="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl space-y-3">
+      <p class="font-mono text-xs font-semibold tracking-wider text-[var(--accent-primary)] uppercase">
+        {copy.eyebrow}
+      </p>
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {copy.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        copy.items.map((item) => (
+          <article
+            data-testid="capability-card"
+            class="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--accent-primary)]/60"
+          >
+            <div class="space-y-2.5">
+              <span class="inline-block font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-secondary)] uppercase">
+                {item.tag}
+              </span>
+              <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.description}
+              </p>
+            </div>
+            <p class="mt-4 border-t border-[var(--border-subtle)] pt-3 font-mono text-xs text-[var(--text-muted)]">
+              {item.detail}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

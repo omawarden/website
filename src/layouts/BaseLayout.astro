@@ -1,0 +1,200 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: 'en' | 'zh';
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const htmlLang = locale === 'zh' ? 'zh-CN' : 'en';
+const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_US';
+const ogLocaleAlternate = locale === 'zh' ? 'en_US' : 'zh_CN';
+const siteUrl = 'https://omawarden.icyleaf.com';
+const canonicalUrl = locale === 'zh' ? `${siteUrl}/zh/` : `${siteUrl}/`;
+const enUrl = `${siteUrl}/`;
+const zhUrl = `${siteUrl}/zh/`;
+const ogImageUrl = `${siteUrl}/og-image.png`;
+const ogImageAlt =
+  locale === 'zh'
+    ? 'Omawarden App — 纯 Rust 零知识引擎驱动的跨平台 Bitwarden 桌面客户端'
+    : 'Omawarden App — Native zero-knowledge Bitwarden desktop client built in Rust';
+const seoKeywords =
+  locale === 'zh'
+    ? 'Omawarden, Omawarden App, Omawarden Engine, Omawarden CLI, Bitwarden, Vaultwarden, Rust, 零知识, 密码管理器, SSH Agent, Linux, macOS'
+    : 'Omawarden, Omawarden App, Omawarden Engine, Omawarden CLI, Bitwarden, Vaultwarden, Rust, Zero-Knowledge, Password Manager, SSH Agent, Linux, macOS';
+const softwareSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Omawarden App',
+  applicationCategory: 'SecurityApplication',
+  operatingSystem: 'Linux, macOS',
+  softwareVersion: '0.7.0',
+  url: canonicalUrl,
+  description,
+  sameAs: 'https://github.com/omawarden/omawarden-app',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+});
+const themeButtonLabel = locale === 'zh' ? '切换主题' : 'Toggle theme';
+---
+
+<!doctype html>
+<html lang={htmlLang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={seoKeywords} />
+    <meta name="author" content="Omawarden" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a1b26" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Omawarden" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script type="application/ld+json" set:html={softwareSchema} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('omawarden-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="selection:bg-[var(--accent-primary)] selection:text-[var(--bg-primary)]">
+    <header
+      class="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a
+          href={locale === 'zh' ? '/zh/' : '/'}
+          class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[var(--text-primary)]"
+        >
+          <img
+            src="/favicon.svg"
+            alt=""
+            width="28"
+            height="28"
+            class="h-7 w-7 shrink-0 rounded-md"
+          />
+          <span>Omawarden</span>
+        </a>
+
+        <nav class="flex items-center gap-2 sm:gap-3" aria-label={locale === 'zh' ? '主导航' : 'Primary'}>
+          <div
+            class="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs font-medium"
+            role="group"
+            aria-label={locale === 'zh' ? '语言切换' : 'Language switcher'}
+          >
+            <a
+              href="/"
+              data-testid="lang-en"
+              aria-label="English"
+              aria-current={locale === 'en' ? 'page' : undefined}
+              class:list={[
+                'rounded px-2.5 py-1 transition-colors',
+                locale === 'en'
+                  ? 'bg-[var(--accent-primary)] text-[var(--bg-primary)] font-semibold'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+              ]}
+            >
+              EN
+            </a>
+            <a
+              href="/zh/"
+              data-testid="lang-zh"
+              aria-label="简体中文"
+              aria-current={locale === 'zh' ? 'page' : undefined}
+              class:list={[
+                'rounded px-2.5 py-1 transition-colors',
+                locale === 'zh'
+                  ? 'bg-[var(--accent-primary)] text-[var(--bg-primary)] font-semibold'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+              ]}
+            >
+              中文
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            data-testid="theme-toggle"
+            aria-label={themeButtonLabel}
+            class="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)] cursor-pointer"
+          >
+            <span id="theme-indicator" class="h-2 w-2 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+            <span id="theme-label">Tokyo Night</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var label = document.getElementById('theme-label');
+
+        function syncLabel(theme) {
+          if (label) {
+            label.textContent = theme === 'light' ? 'Catppuccin Latte' : 'Tokyo Night';
+          }
+          if (btn) {
+            btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+          }
+        }
+
+        var current = document.documentElement.getAttribute('data-theme') || 'dark';
+        syncLabel(current);
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var active = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            var next = active === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('omawarden-theme', next);
+            } catch (_e) {}
+            syncLabel(next);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
