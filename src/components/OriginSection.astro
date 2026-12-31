@@ -11,35 +11,29 @@ const copy = isZh
       eyebrow: 'ORIGIN',
       heading: '为什么叫 Omawarden？',
       subtitle:
-        '起因是官方 Bitwarden 客户端笨重且资源占用高，而 Omarchy 缺少好用的原生客户端；从 Overlay 起步后一路用纯 Rust 重写引擎，顺其自然便合并定名为 Omawarden。',
-      leftTopTitle: 'Omarchy',
+        '起因是官方 Bitwarden 客户端笨重且资源占用高，而 Omarchy 缺少好用的原生客户端；从 Overlay 起步并用 Rust 重写核心引擎后，顺其自然便合并定名为 Omawarden。',
       leftTopSub: '从 Overlay 桌面插件起步',
       leftTopToken: 'Oma-',
-      leftBottomTitle: 'Bitwarden',
-      leftBottomSub: '告别笨重客户端 · 兼容 Vaultwarden',
+      leftBottomSub: '告别笨重 Electron 客户端',
       leftBottomToken: '-warden',
-      centerTitle: 'Pure Rust',
-      centerSub: '重写引擎与守护进程',
-      rightTitle: 'Omawarden',
+      centerTitle: 'Rust Engine',
+      centerSub: '原生引擎与守护进程',
       rightSub: 'App · CLI · Overlay',
-      ariaLabel: 'Omarchy 与 Bitwarden 经纯 Rust 引擎演进合并为 Omawarden 的动画示意图',
+      ariaLabel: 'Omarchy 与 Bitwarden 经 Rust Engine 演进合并为 Omawarden 的动画示意图',
     }
   : {
       eyebrow: 'ORIGIN',
       heading: 'Why the name Omawarden?',
       subtitle:
-        'Official Bitwarden felt bloated and resource-heavy while Omarchy lacked a native client. Starting from Overlay and rewriting the engine in pure Rust, the name Omawarden came naturally.',
-      leftTopTitle: 'Omarchy',
+        'Official Bitwarden felt bloated and resource-heavy while Omarchy lacked a native client. Starting from Overlay and rewriting the core engine in Rust, the name Omawarden came naturally.',
       leftTopSub: 'Started with Overlay plugin',
       leftTopToken: 'Oma-',
-      leftBottomTitle: 'Bitwarden',
-      leftBottomSub: 'Replacing bloated client · Vaultwarden',
+      leftBottomSub: 'Slow Electron Bitwarden client',
       leftBottomToken: '-warden',
-      centerTitle: 'Pure Rust',
+      centerTitle: 'Rust Engine',
       centerSub: 'Native engine & daemon',
-      rightTitle: 'Omawarden',
       rightSub: 'App · CLI · Overlay',
-      ariaLabel: 'Animated diagram showing Omarchy and Bitwarden converging via Pure Rust into Omawarden',
+      ariaLabel: 'Animated diagram showing Omarchy and Bitwarden converging via Rust Engine into Omawarden',
     };
 ---
 
@@ -94,21 +88,21 @@ const copy = isZh
 
         <!-- Base static guide tracks -->
         <path
-          d="M 250 86 C 350 86, 360 160, 446 160"
+          d="M 256 86 C 336 86, 344 160, 416 160"
           fill="none"
           stroke="var(--border-subtle)"
           stroke-width="2"
           stroke-dasharray="4 4"
         />
         <path
-          d="M 250 234 C 350 234, 360 160, 446 160"
+          d="M 256 234 C 336 234, 344 160, 416 160"
           fill="none"
           stroke="var(--border-subtle)"
           stroke-width="2"
           stroke-dasharray="4 4"
         />
         <path
-          d="M 578 160 L 690 160"
+          d="M 600 160 L 696 160"
           fill="none"
           stroke="var(--border-subtle)"
           stroke-width="2"
@@ -119,7 +113,7 @@ const copy = isZh
         <path
           id="origin-path-top"
           class="origin-draw-path"
-          d="M 250 86 C 350 86, 360 160, 446 160"
+          d="M 256 86 C 336 86, 344 160, 416 160"
           fill="none"
           stroke="url(#origin-grad-top)"
           stroke-width="2.75"
@@ -129,7 +123,7 @@ const copy = isZh
         <path
           id="origin-path-bottom"
           class="origin-draw-path"
-          d="M 250 234 C 350 234, 360 160, 446 160"
+          d="M 256 234 C 336 234, 344 160, 416 160"
           fill="none"
           stroke="url(#origin-grad-bottom)"
           stroke-width="2.75"
@@ -139,7 +133,7 @@ const copy = isZh
         <path
           id="origin-path-out"
           class="origin-draw-path origin-draw-path-out"
-          d="M 578 160 L 690 160"
+          d="M 600 160 L 696 160"
           fill="none"
           stroke="url(#origin-grad-out)"
           stroke-width="3"
@@ -168,8 +162,8 @@ const copy = isZh
         </g>
 
         <!-- Left Top Node: Omarchy -->
-        <g transform="translate(30, 44)">
-          <rect x="0" y="0" width="220" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-opacity="0.55" stroke-width="1.5" />
+        <g transform="translate(24, 44)">
+          <rect x="0" y="0" width="232" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-opacity="0.55" stroke-width="1.5" />
           <circle cx="24" cy="28" r="5" fill="var(--accent-primary)" />
           <text x="38" y="33" fill="var(--text-primary)" font-size="16" font-weight="700" font-family="system-ui, sans-serif">
             <tspan fill="var(--accent-primary)">Oma</tspan>rchy
@@ -180,8 +174,8 @@ const copy = isZh
         </g>
 
         <!-- Left Bottom Node: Bitwarden -->
-        <g transform="translate(30, 192)">
-          <rect x="0" y="0" width="220" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-secondary)" stroke-opacity="0.55" stroke-width="1.5" />
+        <g transform="translate(24, 192)">
+          <rect x="0" y="0" width="232" height="84" rx="12" fill="var(--bg-primary)" stroke="var(--accent-secondary)" stroke-opacity="0.55" stroke-width="1.5" />
           <circle cx="24" cy="28" r="5" fill="var(--accent-secondary)" />
           <text x="38" y="33" fill="var(--text-primary)" font-size="16" font-weight="700" font-family="system-ui, sans-serif">
             Bit<tspan fill="var(--accent-secondary)">warden</tspan>
@@ -191,19 +185,19 @@ const copy = isZh
           </text>
         </g>
 
-        <!-- Center Convergence Node: Pure Rust -->
-        <g class="origin-center-node" transform="translate(446, 118)">
-          <rect x="0" y="0" width="132" height="84" rx="14" fill="var(--bg-primary)" stroke="var(--accent-green)" stroke-width="1.75" />
-          <text x="66" y="37" text-anchor="middle" fill="var(--accent-green)" font-family="ui-monospace, monospace" font-size="14" font-weight="700">
+        <!-- Center Convergence Node: Rust Engine -->
+        <g class="origin-center-node" transform="translate(416, 118)">
+          <rect x="0" y="0" width="184" height="84" rx="14" fill="var(--bg-primary)" stroke="var(--accent-green)" stroke-width="1.75" />
+          <text x="92" y="37" text-anchor="middle" fill="var(--accent-green)" font-family="ui-monospace, monospace" font-size="14" font-weight="700">
             {copy.centerTitle}
           </text>
-          <text x="66" y="58" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" font-family="system-ui, sans-serif">
+          <text x="92" y="58" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" font-family="system-ui, sans-serif">
             {copy.centerSub}
           </text>
         </g>
 
         <!-- Right Output Node: Omawarden -->
-        <g class="origin-result-node" transform="translate(690, 108)">
+        <g class="origin-result-node" transform="translate(696, 108)">
           <rect x="0" y="0" width="240" height="104" rx="14" fill="var(--bg-primary)" stroke="var(--accent-primary)" stroke-width="2" />
           <image href="/favicon.svg" x="18" y="24" width="56" height="56" />
           <text x="88" y="47" fill="var(--text-primary)" font-size="20" font-weight="800" font-family="system-ui, sans-serif">
@@ -225,19 +219,19 @@ const copy = isZh
   }
 
   .origin-packet-top {
-    offset-path: path('M 250 86 C 350 86, 360 160, 446 160');
+    offset-path: path('M 256 86 C 336 86, 344 160, 416 160');
     offset-distance: 50%;
     opacity: 0;
   }
 
   .origin-packet-bottom {
-    offset-path: path('M 250 234 C 350 234, 360 160, 446 160');
+    offset-path: path('M 256 234 C 336 234, 344 160, 416 160');
     offset-distance: 50%;
     opacity: 0;
   }
 
   .origin-packet-out {
-    offset-path: path('M 578 160 L 690 160');
+    offset-path: path('M 600 160 L 696 160');
     offset-distance: 50%;
     opacity: 0;
   }
