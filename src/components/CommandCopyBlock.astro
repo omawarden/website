@@ -1,0 +1,43 @@
+---
+interface Props {
+  label: string;
+  command: string;
+  testId: string;
+  ariaLabel: string;
+  copyLabel: string;
+  copiedLabel: string;
+  labelClass?: string;
+  containerClass?: string;
+}
+
+const {
+  label,
+  command,
+  testId,
+  ariaLabel,
+  copyLabel,
+  copiedLabel,
+  labelClass = 'font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]',
+  containerClass = 'rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3',
+} = Astro.props;
+---
+
+<div class={containerClass}>
+  <div class="mb-1.5 flex items-center justify-between gap-2">
+    <span class={labelClass}>
+      {label}
+    </span>
+    <button
+      type="button"
+      data-testid={testId}
+      aria-label={ariaLabel}
+      data-copy-text={command}
+      data-copy-label={copyLabel}
+      data-copied-label={copiedLabel}
+      class="copy-btn cursor-pointer rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+    >
+      {copyLabel}
+    </button>
+  </div>
+  <pre class="overflow-x-auto text-xs text-[var(--text-primary)]"><code>{command}</code></pre>
+</div>

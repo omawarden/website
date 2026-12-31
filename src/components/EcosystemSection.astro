@@ -1,0 +1,215 @@
+---
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      eyebrow: 'ARCHITECTURE & ECOSYSTEM',
+      heading: '零知识架构与生态',
+      subtitle:
+        'Omawarden App 不通过子进程调用 CLI 或拼接 JSON，而是在进程内直接链接 Omawarden Engine，并与 Omawarden CLI 及 Overlay 共享同一个独立运行的本地守护进程。',
+      flowTitle: '进程内桥接与守护进程隔离',
+      flowNodes: [
+        {
+          label: 'TSX UI',
+          sub: 'App.tsx · GTK 4 / AppKit',
+        },
+        {
+          label: 'OmawardenBridge',
+          sub: '100% in-process · #[native_module]',
+        },
+        {
+          label: 'Omawarden Engine',
+          sub: '零知识加密 · 内存索引',
+        },
+        {
+          label: 'Omawarden Engine daemon',
+          sub: 'Unix socket · 独立守护进程',
+        },
+      ],
+      arrowInProcess: '100% in-process',
+      arrowSocket: 'Unix socket',
+      isolationNote:
+        '密钥派生、解密索引与剪贴板/密钥环隔离均在 Omawarden Engine 内完成；窗口关闭不会终止后台守护进程，三端在零知识边界下共享同一会话状态。',
+      clients: [
+        {
+          name: 'Omawarden App',
+          repo: 'omawarden/omawarden-app',
+          href: 'https://github.com/omawarden/omawarden-app',
+          badge: 'Desktop Client',
+          description:
+            '独立跨平台桌面客户端（Linux GTK 4 / macOS AppKit），通过 OmawardenBridge 在进程内直接调用 Omawarden Engine。',
+        },
+        {
+          name: 'Omawarden CLI',
+          repo: 'omawarden/omawarden',
+          href: 'https://github.com/omawarden/omawarden',
+          badge: 'Terminal Frontend',
+          description:
+            '终端前端与纯 Rust 零知识引擎所在仓库，解析命令并将所有 Vault 操作委托给 Omawarden Engine 与守护进程。',
+        },
+        {
+          name: 'Overlay',
+          repo: 'omawarden/omarchy-bitwarden-plugin',
+          href: 'https://github.com/omawarden/omarchy-bitwarden-plugin',
+          badge: 'Omarchy Shell',
+          description:
+            '面向 Omarchy Shell 的 Spotlight 风格浮动 QML 桌面窗口，通过 Unix socket 与 Omawarden App 及 CLI 共享同一守护进程。',
+        },
+      ],
+    }
+  : {
+      eyebrow: 'ARCHITECTURE & ECOSYSTEM',
+      heading: 'Zero-Knowledge Architecture & Ecosystem',
+      subtitle:
+        'Omawarden App never shells out to CLI binaries or parses stdout. It links Omawarden Engine in-process while sharing the standalone Omawarden Engine daemon with Omawarden CLI and Overlay.',
+      flowTitle: 'In-Process Bridge & Daemon Isolation',
+      flowNodes: [
+        {
+          label: 'TSX UI',
+          sub: 'App.tsx · GTK 4 / AppKit',
+        },
+        {
+          label: 'OmawardenBridge',
+          sub: '100% in-process · #[native_module]',
+        },
+        {
+          label: 'Omawarden Engine',
+          sub: 'Zero-knowledge crypto · vault index',
+        },
+        {
+          label: 'Omawarden Engine daemon',
+          sub: 'Unix socket · standalone process',
+        },
+      ],
+      arrowInProcess: '100% in-process',
+      arrowSocket: 'Unix socket',
+      isolationNote:
+        'Key derivation, in-memory vault indexing, and secret isolation stay inside Omawarden Engine. Closing the window leaves the daemon session intact across all three frontends.',
+      clients: [
+        {
+          name: 'Omawarden App',
+          repo: 'omawarden/omawarden-app',
+          href: 'https://github.com/omawarden/omawarden-app',
+          badge: 'Desktop Client',
+          description:
+            'Standalone cross-platform desktop client (GTK 4 on Linux, AppKit on macOS) calling Omawarden Engine in-process through OmawardenBridge.',
+        },
+        {
+          name: 'Omawarden CLI',
+          repo: 'omawarden/omawarden',
+          href: 'https://github.com/omawarden/omawarden',
+          badge: 'Terminal Frontend',
+          description:
+            'Home of the pure-Rust Omawarden Engine and terminal frontend—delegating every Vault operation to the engine and resident daemon.',
+        },
+        {
+          name: 'Overlay',
+          repo: 'omawarden/omarchy-bitwarden-plugin',
+          href: 'https://github.com/omawarden/omarchy-bitwarden-plugin',
+          badge: 'Omarchy Shell',
+          description:
+            'Spotlight-style floating QML desktop window for Omarchy Shell, sharing the same standalone Omawarden Engine daemon over Unix socket.',
+        },
+      ],
+    };
+---
+
+<section id="architecture" class="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl space-y-3">
+      <p class="font-mono text-xs font-semibold tracking-wider text-[var(--accent-primary)] uppercase">
+        {copy.eyebrow}
+      </p>
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {copy.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <p class="font-mono text-xs font-semibold text-[var(--text-muted)] uppercase">
+        {copy.flowTitle}
+      </p>
+
+      <div class="mt-5 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-2">
+        {
+          copy.flowNodes.map((node, index) => (
+            <>
+              <div class="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3">
+                <div class="font-mono text-sm font-semibold text-[var(--text-primary)]">
+                  {node.label}
+                </div>
+                <div class="mt-1 font-mono text-xs text-[var(--text-muted)]">
+                  {node.sub}
+                </div>
+              </div>
+              {index < copy.flowNodes.length - 1 && (
+                <div class="flex flex-col items-center justify-center px-1 py-1 text-center font-mono text-[11px] text-[var(--accent-secondary)]">
+                  <span class="hidden lg:inline">
+                    {index === 2 ? '⟷' : '→'}
+                  </span>
+                  <span class="lg:hidden">
+                    {index === 2 ? '↕' : '↓'}
+                  </span>
+                  {index === 1 && (
+                    <span class="mt-0.5 text-[10px] text-[var(--text-muted)]">
+                      {copy.arrowInProcess}
+                    </span>
+                  )}
+                  {index === 2 && (
+                    <span class="mt-0.5 text-[10px] text-[var(--text-muted)]">
+                      {copy.arrowSocket}
+                    </span>
+                  )}
+                </div>
+              )}
+            </>
+          ))
+        }
+      </div>
+
+      <p class="mt-5 border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+        {copy.isolationNote}
+      </p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        copy.clients.map((client) => (
+          <a
+            href={client.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="ecosystem-client"
+            class="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--accent-primary)]/60"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  {client.name}
+                </h3>
+                <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-green)]">
+                  {client.badge}
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {client.description}
+              </p>
+            </div>
+            <p class="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-xs text-[var(--accent-primary)]">
+              <span>{client.repo}</span>
+              <span aria-hidden="true">↗</span>
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

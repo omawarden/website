@@ -1,0 +1,651 @@
+---
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      eyebrow: 'BENCHMARK & COMPARISON',
+      heading: '为什么选择 Omawarden App',
+      subtitle:
+        '同一台 AMD Ryzen 7 8845HS（Hyprland Wayland，1,000+ 凭据条目）实测对比：原生 GTK 4 与纯 Rust Omawarden Engine 在内存、进程数与响应延迟上的直观差距。',
+      states: [
+        {
+          id: 'unlocked',
+          label: '解锁态（1,000+ 条目）',
+          headline: '内存降低约 7× · 进程数 1 vs 8',
+          bars: [
+            {
+              name: 'Omawarden App',
+              meta: '1 个进程 · GTK 4 + Rust',
+              valueLabel: '170.6 MB RSS',
+              pct: 14.3,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: '官方 Bitwarden 桌面端',
+              meta: '8 个进程 · Electron 39',
+              valueLabel: '1,195 MB RSS',
+              pct: 100,
+              procs: 8,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+        {
+          id: 'locked',
+          label: '锁定态常驻',
+          headline: '内存降低约 5× · 零 Chromium 常驻',
+          bars: [
+            {
+              name: 'Omawarden App',
+              meta: '1 个进程 · GTK 4 + Rust',
+              valueLabel: '169.6 MB RSS',
+              pct: 20,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: '官方 Bitwarden 桌面端',
+              meta: '8 个进程 · Electron 39',
+              valueLabel: '849 MB RSS',
+              pct: 100,
+              procs: 8,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+        {
+          id: 'daemon',
+          label: 'CLI 与守护进程',
+          headline: '守护进程低 17× · 命令行快 7.5×',
+          bars: [
+            {
+              name: 'Omawarden Engine daemon',
+              meta: '1,000 条目 · Unix socket',
+              valueLabel: '23.4 MB VmRSS',
+              pct: 5.9,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'omawarden vault list',
+              meta: '1,049 条目 · 0.50 s 耗时',
+              valueLabel: '36.0 MB Peak',
+              pct: 9.1,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'bw list items (Node 26)',
+              meta: '1,049 条目 · 3.78 s 耗时',
+              valueLabel: '379.0 MB Peak',
+              pct: 95.5,
+              procs: 1,
+              tone: 'bitwarden',
+            },
+            {
+              name: 'bw serve (解锁态)',
+              meta: '1,049 条目 · Node 26 HTTP',
+              valueLabel: '396.9 MB RSS',
+              pct: 100,
+              procs: 1,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+      ],
+      procLabel: '进程树',
+      curveEyebrow: 'SCALING & LATENCY',
+      curveTitle: '5,000 条目仅 +8.4 MB · 命令快 7.5×',
+      curveSubtitle: '窗口化列表渲染（visibleLimit = 80）让内存随库规模近乎水平延伸；直连 Rust 引擎消除子进程冷启动瓶颈。',
+      curvePoints: [
+        { scale: '100', appRss: '168.6 MB', daemonRss: '10.1 MB', unlock: '17.4 ms', totp: '0.31 ms' },
+        { scale: '1,000', appRss: '170.6 MB', daemonRss: '23.4 MB', unlock: '49.2 ms', totp: '2.14 ms' },
+        { scale: '5,000', appRss: '177.0 MB', daemonRss: '83.6 MB', unlock: '187.9 ms', totp: '6.80 ms' },
+      ],
+      latencyBars: [
+        { label: 'omawarden vault list (1,049 项)', value: '0.50 s', pct: 13.2, tone: 'omawarden' },
+        { label: 'bw list items (1,049 项)', value: '3.78 s', pct: 100, tone: 'bitwarden' },
+      ],
+      colDimension: '指标',
+      colOmawarden: 'Omawarden App',
+      colBitwarden: 'Bitwarden Desktop 2026.3.1-2',
+      rows: [
+        {
+          dimension: 'UI 技术栈',
+          omawarden: '原生 Rust + nsh（GTK 4、AppKit）',
+          bitwarden: 'Electron 39（Chromium + Node.js）',
+        },
+        {
+          dimension: 'Linux 分发体积 (x86_64)',
+          omawarden: '15.74 MB .tar.gz（二进制 39.67 MB）',
+          bitwarden: '完整 Electron + Chromium 运行时',
+        },
+        {
+          dimension: '进程数（解锁态）',
+          omawarden: '1（单进程）',
+          bitwarden: '8（Electron 多进程树）',
+        },
+        {
+          dimension: '解锁态内存（1,000+ 项）',
+          omawarden: '170.6 MB RSS（138.4 MB PSS）',
+          bitwarden: '1,192–1,198 MB RSS',
+        },
+        {
+          dimension: '锁定态内存',
+          omawarden: '169.6 MB RSS',
+          bitwarden: '849 MB RSS',
+        },
+        {
+          dimension: '多端共享会话',
+          omawarden: 'Omawarden Engine 共享（Omawarden App / Omawarden CLI / Overlay）',
+          bitwarden: '桌面端与 CLI 会话隔离',
+        },
+      ],
+      benchmarkFootnote:
+        '数据来源：omawarden-app PERFORMANCE.md 与 omawarden-home benchmarks（AMD Ryzen 7 8845HS, Hyprland Wayland scale 2, Bitwarden Desktop 2026.3.1-2 / Electron 39, bw 2026.2.0-1）。注：Electron 8 进程树按 RSS 求和统计。Omawarden App 目前为 Early-stage / Alpha（v0.7.0），试用请保留独立备份。',
+    }
+  : {
+      eyebrow: 'BENCHMARK & COMPARISON',
+      heading: 'Why Omawarden App',
+      subtitle:
+        'Measured head-to-head on AMD Ryzen 7 8845HS (Hyprland Wayland, 1,000+ vault items): native GTK 4 and the pure-Rust Omawarden Engine deliver order-of-magnitude gains in memory, process count, and latency.',
+      states: [
+        {
+          id: 'unlocked',
+          label: 'Unlocked (1,000+ items)',
+          headline: '~7× Less Memory · 1 vs 8 Processes',
+          bars: [
+            {
+              name: 'Omawarden App',
+              meta: '1 process · GTK 4 + Rust',
+              valueLabel: '170.6 MB RSS',
+              pct: 14.3,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'Official Bitwarden Desktop',
+              meta: '8 processes · Electron 39',
+              valueLabel: '1,195 MB RSS',
+              pct: 100,
+              procs: 8,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+        {
+          id: 'locked',
+          label: 'Locked Resident',
+          headline: '~5× Less Memory · Zero Chromium',
+          bars: [
+            {
+              name: 'Omawarden App',
+              meta: '1 process · GTK 4 + Rust',
+              valueLabel: '169.6 MB RSS',
+              pct: 20,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'Official Bitwarden Desktop',
+              meta: '8 processes · Electron 39',
+              valueLabel: '849 MB RSS',
+              pct: 100,
+              procs: 8,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+        {
+          id: 'daemon',
+          label: 'CLI & Daemon',
+          headline: '17× Lighter Daemon · 7.5× Faster CLI',
+          bars: [
+            {
+              name: 'Omawarden Engine daemon',
+              meta: '1,000 items · Unix socket',
+              valueLabel: '23.4 MB VmRSS',
+              pct: 5.9,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'omawarden vault list',
+              meta: '1,049 items · 0.50 s wall time',
+              valueLabel: '36.0 MB Peak',
+              pct: 9.1,
+              procs: 1,
+              tone: 'omawarden',
+            },
+            {
+              name: 'bw list items (Node 26)',
+              meta: '1,049 items · 3.78 s wall time',
+              valueLabel: '379.0 MB Peak',
+              pct: 95.5,
+              procs: 1,
+              tone: 'bitwarden',
+            },
+            {
+              name: 'bw serve (unlocked)',
+              meta: '1,049 items · Node 26 HTTP',
+              valueLabel: '396.9 MB RSS',
+              pct: 100,
+              procs: 1,
+              tone: 'bitwarden',
+            },
+          ],
+        },
+      ],
+      procLabel: 'Processes',
+      curveEyebrow: 'SCALING & LATENCY',
+      curveTitle: 'Only +8.4 MB to 5,000 Items · 7.5× Faster CLI',
+      curveSubtitle:
+        'Windowed list rendering keeps Omawarden App nearly flat across vault sizes while direct Rust IPC eliminates subprocess startup overhead.',
+      curvePoints: [
+        { scale: '100', appRss: '168.6 MB', daemonRss: '10.1 MB', unlock: '17.4 ms', totp: '0.31 ms' },
+        { scale: '1,000', appRss: '170.6 MB', daemonRss: '23.4 MB', unlock: '49.2 ms', totp: '2.14 ms' },
+        { scale: '5,000', appRss: '177.0 MB', daemonRss: '83.6 MB', unlock: '187.9 ms', totp: '6.80 ms' },
+      ],
+      latencyBars: [
+        { label: 'omawarden vault list (1,049 items)', value: '0.50 s', pct: 13.2, tone: 'omawarden' },
+        { label: 'bw list items (1,049 items)', value: '3.78 s', pct: 100, tone: 'bitwarden' },
+      ],
+      colDimension: 'Metric',
+      colOmawarden: 'Omawarden App',
+      colBitwarden: 'Bitwarden Desktop 2026.3.1-2',
+      rows: [
+        {
+          dimension: 'UI stack',
+          omawarden: 'Native Rust + nsh (GTK 4, AppKit)',
+          bitwarden: 'Electron 39 (Chromium + Node.js)',
+        },
+        {
+          dimension: 'Linux package (x86_64)',
+          omawarden: '15.74 MB .tar.gz (39.67 MB binary)',
+          bitwarden: 'Full Electron + Chromium bundle',
+        },
+        {
+          dimension: 'Processes (unlocked)',
+          omawarden: '1',
+          bitwarden: '8 (Electron process tree)',
+        },
+        {
+          dimension: 'Memory, unlocked (1,000+ items)',
+          omawarden: '170.6 MB RSS (138.4 MB PSS)',
+          bitwarden: '1,192–1,198 MB RSS',
+        },
+        {
+          dimension: 'Memory, locked',
+          omawarden: '169.6 MB RSS',
+          bitwarden: '849 MB RSS',
+        },
+        {
+          dimension: 'Multi-client session',
+          omawarden: 'Shared Omawarden Engine (App, Omawarden CLI, Overlay)',
+          bitwarden: 'Isolated per client',
+        },
+      ],
+      benchmarkFootnote:
+        'Source: omawarden-app PERFORMANCE.md & omawarden-home benchmarks (AMD Ryzen 7 8845HS, Hyprland Wayland scale 2, Bitwarden Desktop 2026.3.1-2 / Electron 39, bw 2026.2.0-1). Multi-process Electron RSS is summed across its 8-process tree. Omawarden App is Early-stage / Alpha (v0.7.0)—keep independent backups.',
+    };
+---
+
+<section id="comparison" class="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl space-y-3">
+      <p class="font-mono text-xs font-semibold tracking-wider text-[var(--accent-primary)] uppercase">
+        {copy.eyebrow}
+      </p>
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {copy.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <!-- Interactive Animated Benchmark Charts (Shopify Rust-style visual ramp + scaling curve) -->
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Chart 1: Memory & Process Ramp -->
+      <div
+        id="bench-ramp-card"
+        data-testid="bench-ramp-card"
+        class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 lg:col-span-7"
+      >
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={copy.eyebrow}>
+          {
+            copy.states.map((state, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-bench-tab={state.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'bg-[var(--accent-primary)] text-[var(--bg-primary)] font-semibold'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                ]}
+              >
+                {state.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <p id="bench-ramp-headline" class="mt-4 font-mono text-sm font-semibold text-[var(--accent-primary)]">
+          {copy.states[0].headline}
+        </p>
+
+        <div class="mt-4 space-y-4">
+          {
+            copy.states.map((state, stateIdx) => (
+              <div
+                data-bench-panel={state.id}
+                class:list={['space-y-4', stateIdx === 0 ? '' : 'hidden']}
+              >
+                {state.bars.map((bar) => (
+                  <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-2">
+                        <span class="font-semibold text-[var(--text-primary)]">{bar.name}</span>
+                        <span class="font-mono text-[11px] text-[var(--text-muted)]">{bar.meta}</span>
+                      </div>
+                      <span
+                        class:list={[
+                          'font-mono text-xs font-bold',
+                          bar.tone === 'omawarden'
+                            ? 'text-[var(--accent-primary)]'
+                            : 'text-[var(--accent-red)]/90',
+                        ]}
+                      >
+                        {bar.valueLabel}
+                      </span>
+                    </div>
+                    <div class="relative h-7 w-full overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-1">
+                      <div
+                        data-bench-bar
+                        data-target-width={`${bar.pct}%`}
+                        style={`width: ${bar.pct}%`}
+                        class:list={[
+                          'bench-bar-fill h-full rounded transition-[width] duration-700 ease-out',
+                          bar.tone === 'omawarden'
+                            ? 'bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)]'
+                            : 'bg-[var(--accent-red)]/45',
+                        ]}
+                      />
+                    </div>
+                    <div class="flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-muted)]">
+                      <span>{copy.procLabel}:</span>
+                      <span class="inline-flex items-center gap-1" aria-hidden="true">
+                        {Array.from({ length: bar.procs }).map(() => (
+                          <span
+                            class:list={[
+                              'inline-block h-2 w-2 rounded-full',
+                              bar.tone === 'omawarden'
+                                ? 'bg-[var(--accent-green)]'
+                                : 'bg-[var(--accent-amber)]/80',
+                            ]}
+                          />
+                        ))}
+                      </span>
+                      <span>({bar.procs})</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Chart 2: Scaling & CLI Latency -->
+      <div class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 lg:col-span-5">
+        <div class="space-y-2">
+          <p class="font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-secondary)] uppercase">
+            {copy.curveEyebrow}
+          </p>
+          <h3 class="text-base font-bold text-[var(--text-primary)]">
+            {copy.curveTitle}
+          </h3>
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            {copy.curveSubtitle}
+          </p>
+        </div>
+
+        <!-- Scaling SVG Chart -->
+        <div class="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5">
+          <svg
+            viewBox="0 0 360 130"
+            class="h-32 w-full overflow-visible"
+            role="img"
+            aria-label={copy.curveTitle}
+          >
+            <!-- Horizontal grid lines -->
+            <line x1="36" y1="20" x2="344" y2="20" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="36" y1="58" x2="344" y2="58" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="36" y1="96" x2="344" y2="96" stroke="var(--border-subtle)" stroke-width="1" />
+
+            <!-- Bitwarden Electron 1,000-item reference ceiling -->
+            <line x1="36" y1="20" x2="344" y2="20" stroke="var(--accent-red)" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="40" y="14" fill="var(--accent-red)" font-size="9" font-family="monospace">
+              Official Electron (1,049 items): 1,195 MB RSS
+            </text>
+
+            <!-- Omawarden App curve (168.6 -> 170.6 -> 177.0 MB, nearly flat at bottom) -->
+            <polyline
+              fill="none"
+              stroke="var(--accent-primary)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              points="56,82 196,81.5 330,80"
+            />
+            <circle cx="56" cy="82" r="3.5" fill="var(--accent-primary)" />
+            <circle cx="196" cy="81.5" r="3.5" fill="var(--accent-primary)" />
+            <circle cx="330" cy="80" r="3.5" fill="var(--accent-primary)" />
+            <text x="56" y="72" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-family="monospace">168.6 MB</text>
+            <text x="196" y="71" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-family="monospace">170.6 MB</text>
+            <text x="322" y="70" text-anchor="end" fill="var(--accent-primary)" font-size="9" font-weight="bold" font-family="monospace">177.0 MB</text>
+
+            <!-- X-axis scale labels -->
+            <text x="56" y="114" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-family="monospace">100 items</text>
+            <text x="196" y="114" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-family="monospace">1,000 items</text>
+            <text x="325" y="114" text-anchor="end" fill="var(--text-muted)" font-size="9" font-family="monospace">5,000 items</text>
+          </svg>
+        </div>
+
+        <!-- CLI Latency Bar Pair -->
+        <div class="mt-4 space-y-2.5">
+          {
+            copy.latencyBars.map((bar) => (
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-mono text-[var(--text-secondary)]">{bar.label}</span>
+                  <span
+                    class:list={[
+                      'font-mono font-bold',
+                      bar.tone === 'omawarden'
+                        ? 'text-[var(--accent-green)]'
+                        : 'text-[var(--accent-red)]/90',
+                    ]}
+                  >
+                    {bar.value}
+                  </span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-primary)]">
+                  <div
+                    data-bench-bar
+                    data-target-width={`${bar.pct}%`}
+                    style={`width: ${bar.pct}%`}
+                    class:list={[
+                      'bench-bar-fill h-full rounded-full transition-[width] duration-700 ease-out',
+                      bar.tone === 'omawarden'
+                        ? 'bg-[var(--accent-green)]'
+                        : 'bg-[var(--accent-red)]/45',
+                    ]}
+                  />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop comparison table -->
+    <div class="mt-8 hidden overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:block">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60">
+            <th class="w-[22%] px-5 py-3.5 font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              {copy.colDimension}
+            </th>
+            <th class="w-[41%] border-x border-[var(--accent-primary)]/20 bg-[var(--accent-primary)]/10 px-5 py-3.5 font-mono text-xs font-bold tracking-wider text-[var(--accent-primary)] uppercase">
+              {copy.colOmawarden}
+            </th>
+            <th class="w-[37%] px-5 py-3.5 font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              {copy.colBitwarden}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border-subtle)]">
+          {
+            copy.rows.map((row) => (
+              <tr data-testid="comparison-row">
+                <td class="px-5 py-4 align-top font-semibold text-[var(--text-primary)]">
+                  {row.dimension}
+                </td>
+                <td class="border-x border-[var(--accent-primary)]/20 bg-[var(--accent-primary)]/5 px-5 py-4 align-top leading-relaxed text-[var(--text-primary)]">
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-green)]/20 font-mono text-[10px] font-bold text-[var(--accent-green)]" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{row.omawarden}</span>
+                  </div>
+                </td>
+                <td class="px-5 py-4 align-top leading-relaxed text-[var(--text-muted)]">
+                  {row.bitwarden}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile stacked cards -->
+    <div class="mt-8 space-y-4 md:hidden">
+      {
+        copy.rows.map((row) => (
+          <article class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+            <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+              {row.dimension}
+            </h3>
+            <div class="space-y-2 text-xs leading-relaxed">
+              <div class="rounded border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 p-2.5">
+                <p class="font-mono text-[10px] font-bold text-[var(--accent-primary)] uppercase">
+                  ✓ {copy.colOmawarden}
+                </p>
+                <p class="mt-1 text-[var(--text-primary)]">{row.omawarden}</p>
+              </div>
+              <div class="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
+                <p class="font-mono text-[10px] font-semibold text-[var(--text-muted)] uppercase">
+                  {copy.colBitwarden}
+                </p>
+                <p class="mt-1 text-[var(--text-muted)]">{row.bitwarden}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-6 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
+      {copy.benchmarkFootnote}
+    </p>
+  </div>
+
+  <script is:inline define:vars={{ states: copy.states }}>
+    (function () {
+      var tabButtons = Array.from(document.querySelectorAll('[data-bench-tab]'));
+      var panels = Array.from(document.querySelectorAll('[data-bench-panel]'));
+      var headline = document.getElementById('bench-ramp-headline');
+      var card = document.getElementById('bench-ramp-card');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateBars(scope) {
+        var bars = Array.from((scope || document).querySelectorAll('[data-bench-bar]'));
+        if (prefersReduced) {
+          bars.forEach(function (bar) {
+            bar.style.width = bar.getAttribute('data-target-width') || '0%';
+          });
+          return;
+        }
+        bars.forEach(function (bar) {
+          bar.style.width = '0%';
+        });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            bars.forEach(function (bar) {
+              bar.style.width = bar.getAttribute('data-target-width') || '0%';
+            });
+          });
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-bench-tab');
+          tabButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-[var(--accent-primary)]', active);
+            b.classList.toggle('text-[var(--bg-primary)]', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-[var(--border-subtle)]', !active);
+            b.classList.toggle('bg-[var(--bg-primary)]', !active);
+            b.classList.toggle('text-[var(--text-secondary)]', !active);
+          });
+
+          panels.forEach(function (panel) {
+            var match = panel.getAttribute('data-bench-panel') === targetId;
+            panel.classList.toggle('hidden', !match);
+            if (match) {
+              animateBars(panel);
+            }
+          });
+
+          var found = states.find(function (s) {
+            return s.id === targetId;
+          });
+          if (found && headline) {
+            headline.textContent = found.headline;
+          }
+        });
+      });
+
+      if (card && 'IntersectionObserver' in window && !prefersReduced) {
+        var triggered = false;
+        var observer = new IntersectionObserver(
+          function (entries) {
+            if (!triggered && entries.some(function (e) { return e.isIntersecting; })) {
+              triggered = true;
+              animateBars(document.querySelector('#comparison'));
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.2 },
+        );
+        observer.observe(card);
+      }
+    })();
+  </script>
+</section>

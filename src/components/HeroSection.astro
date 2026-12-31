@@ -1,0 +1,990 @@
+---
+import { HERO_COPY, type Locale } from '../i18n/hero';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = HERO_COPY[locale];
+
+interface BaseVaultItem {
+  id: string;
+  testId: string;
+  folder: 'infra' | 'personal';
+  favorite?: boolean;
+  title: string;
+  subtitle: string;
+  badge: string;
+}
+
+interface LoginVaultItem extends BaseVaultItem {
+  type: 'login';
+  username: string;
+  password: string;
+  totpCode: string;
+  totpNextCode: string;
+  uri: string;
+}
+
+interface CardVaultItem extends BaseVaultItem {
+  type: 'card';
+  cardholderName: string;
+  brand: string;
+  cardNumber: string;
+  expiration: string;
+}
+
+interface IdentityVaultItem extends BaseVaultItem {
+  type: 'identity';
+  fullName: string;
+  email: string;
+  company: string;
+}
+
+interface NoteVaultItem extends BaseVaultItem {
+  type: 'note';
+  notes: string;
+}
+
+interface SshVaultItem extends BaseVaultItem {
+  type: 'ssh';
+  keyType: string;
+  fingerprint: string;
+  agentStatus: string;
+  publicKey: string;
+  exportPath: string;
+}
+
+type VaultItem =
+  | LoginVaultItem
+  | CardVaultItem
+  | IdentityVaultItem
+  | NoteVaultItem
+  | SshVaultItem;
+
+const sampleItems: VaultItem[] = [
+  {
+    id: 'login-github',
+    testId: 'vault-item-login-github',
+    type: 'login',
+    folder: 'infra',
+    favorite: true,
+    title: 'GitHub — icyleaf',
+    subtitle: 'icyleaf@omawarden.dev',
+    badge: 'TOTP',
+    username: 'icyleaf@omawarden.dev',
+    password: 'k9$mV2!qL8#pR4xZ',
+    totpCode: '482 915',
+    totpNextCode: '731 048',
+    uri: 'https://github.com/omawarden',
+  },
+  {
+    id: 'ssh-bastion',
+    testId: 'vault-item-ssh-bastion',
+    type: 'ssh',
+    folder: 'infra',
+    title: 'prod-bastion-eu',
+    subtitle: 'Ed25519 · SSH Agent',
+    badge: 'SSH',
+    keyType: 'Ed25519 (OpenSSH)',
+    fingerprint: 'SHA256:9xK4mR8tL2wQ7zN1pB5vP2q',
+    agentStatus:
+      locale === 'zh'
+        ? '已加载至 Omawarden Engine SSH Agent · 签名需确认'
+        : 'Loaded in Omawarden Engine SSH Agent · Approval prompt',
+    publicKey: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... icyleaf@omarchy',
+    exportPath: '~/.ssh/id_ed25519_bastion',
+  },
+  {
+    id: 'card-corporate',
+    testId: 'vault-item-card-corporate',
+    type: 'card',
+    folder: 'personal',
+    title: 'Corporate Expense Card',
+    subtitle: 'Visa · •••• 4242',
+    badge: 'CARD',
+    cardholderName: 'icyleaf',
+    brand: 'Visa',
+    cardNumber: '•••• •••• •••• 4242',
+    expiration: '09/28',
+  },
+  {
+    id: 'identity-personal',
+    testId: 'vault-item-identity-personal',
+    type: 'identity',
+    folder: 'personal',
+    title: 'Personal Identity',
+    subtitle: 'icyleaf@omawarden.dev',
+    badge: 'ID',
+    fullName: 'icyleaf',
+    email: 'icyleaf@omawarden.dev',
+    company: 'Omawarden',
+  },
+  {
+    id: 'note-recovery',
+    testId: 'vault-item-note-recovery',
+    type: 'note',
+    folder: 'infra',
+    favorite: true,
+    title: 'Recovery Codes — Infra',
+    subtitle: 'Secure Note · Encrypted',
+    badge: 'NOTE',
+    notes:
+      locale === 'zh'
+        ? '离线备份恢复码已保存于 YubiKey 保护的加密凭据库中。'
+        : 'Backup recovery codes stored offline in YubiKey-protected vault.',
+  },
+  {
+    id: 'login-vaultwarden',
+    testId: 'vault-item-login-vaultwarden',
+    type: 'login',
+    folder: 'personal',
+    title: 'Vaultwarden Self-Hosted',
+    subtitle: 'admin@icyleaf.com',
+    badge: 'TOTP',
+    username: 'admin@icyleaf.com',
+    password: 'x7!Bn4@wT9&sQ2mK',
+    totpCode: '619 304',
+    totpNextCode: '205 871',
+    uri: 'https://vault.icyleaf.com',
+  },
+];
+
+const initialItem = sampleItems[0];
+---
+
+<section
+  data-testid="hero-section"
+  class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24"
+>
+  <div class="space-y-10 sm:space-y-12">
+    <!-- Top block: Centered developer-tool typography, CTAs, Alpha notice -->
+    <div class="mx-auto max-w-3xl space-y-5 text-center">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent-amber)]"
+      >
+        <span>{copy.badge}</span>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          {copy.title}
+        </h1>
+        <p class="text-xl font-medium leading-snug text-[var(--accent-secondary)] sm:text-2xl">
+          {copy.tagline}
+        </p>
+      </div>
+
+      <p class="mx-auto max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+        {copy.subtitle}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a
+          href="#install"
+          data-testid="hero-cta-install"
+          class="inline-flex items-center justify-center rounded-md bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+        >
+          {copy.ctaInstall}
+        </a>
+        <a
+          href="https://github.com/omawarden/omawarden-app"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="hero-cta-github"
+          class="inline-flex items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+        >
+          {copy.ctaGithub}
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom block: Full-width authentic omawarden-app VaultWorkspace preview -->
+    <div class="relative min-w-0 w-full">
+      <!-- Non-blocking interactive guide overlay (never intercepts scrolling or preview clicks) -->
+      <div
+        id="preview-guide-overlay"
+        data-testid="preview-guide-overlay"
+        class="pointer-events-none absolute top-3 right-3 z-20 transition-opacity duration-300 sm:top-4 sm:right-4"
+      >
+        <div
+          class="animate-guide-float flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/50 bg-[var(--bg-surface)]/95 px-3 py-1.5 text-xs text-[var(--text-primary)] shadow-lg backdrop-blur-sm"
+        >
+          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-primary)] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-primary)]"></span>
+          </span>
+          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 4 7.07 17 2.51-7.39L21 11.07z" />
+          </svg>
+          <span class="font-medium">{copy.previewGuideText}</span>
+          <button
+            type="button"
+            id="preview-guide-dismiss"
+            data-testid="preview-guide-dismiss"
+            aria-label={copy.previewGuideDismiss}
+            class="pointer-events-auto ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="omawarden-app-preview"
+        data-testid="app-preview"
+        class="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] text-[var(--app-menu-text)] shadow-xl transition-colors sm:flex-row"
+      >
+        <!-- Left NavSidebar -->
+        <aside
+          id="app-preview-sidebar"
+          data-testid="app-sidebar"
+          class="hidden shrink-0 flex-col justify-between border-b border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] p-3 sm:flex sm:w-56 sm:border-r sm:border-b-0"
+        >
+          <div class="space-y-4">
+            <!-- App mark + name -->
+            <div class="flex items-center gap-2 px-1.5 pt-0.5">
+              <img
+                src="/favicon.svg"
+                alt=""
+                width="28"
+                height="28"
+                class="h-7 w-7 shrink-0 rounded"
+              />
+              <span class="text-xs font-bold tracking-tight text-[var(--app-menu-text)]">
+                {copy.preview.windowTitle}
+              </span>
+            </div>
+
+            <!-- Vault views -->
+            <div>
+              <p class="mb-1 px-2 font-mono text-[10px] font-bold tracking-wider text-[var(--app-muted)] uppercase">
+                {copy.preview.vaultsHeading}
+              </p>
+              <ul class="space-y-0.5" role="list">
+                {copy.preview.vaultViews.map((view, index) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-folder-btn={view.id}
+                      aria-pressed={index === 0 ? 'true' : 'false'}
+                      class:list={[
+                        'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer',
+                        index === 0
+                          ? 'bg-[var(--app-popups-selected-bg)] font-bold text-[var(--app-popups-selected-text)]'
+                          : 'text-[var(--app-menu-text)] hover:bg-[var(--app-popups-selected-bg)]/40',
+                      ]}
+                    >
+                      <span class="flex min-w-0 items-center gap-2">
+                        {view.icon === 'layers' && (
+                          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                            <polyline points="2 17 12 22 22 17" />
+                            <polyline points="2 12 12 17 22 12" />
+                          </svg>
+                        )}
+                        {view.icon === 'star' && (
+                          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--app-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                          </svg>
+                        )}
+                        {view.icon === 'trash' && (
+                          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--app-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        )}
+                        <span class="truncate">{view.label}</span>
+                      </span>
+                      <span class="font-mono text-[10px] text-[var(--app-muted)]">{view.count}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Folders -->
+            <div>
+              <p class="mb-1 px-2 font-mono text-[10px] font-bold tracking-wider text-[var(--app-muted)] uppercase">
+                {copy.preview.foldersHeading}
+              </p>
+              <ul class="space-y-0.5" role="list">
+                {copy.preview.folders.map((folder) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-folder-btn={folder.id}
+                      aria-pressed="false"
+                      class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs text-[var(--app-menu-text)] transition-colors hover:bg-[var(--app-popups-selected-bg)]/40 cursor-pointer"
+                    >
+                      <span class="flex min-w-0 items-center gap-2">
+                        <svg class="h-3.5 w-3.5 shrink-0 text-[var(--app-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                        </svg>
+                        <span class="truncate">{folder.label}</span>
+                      </span>
+                      <span class="font-mono text-[10px] text-[var(--app-muted)]">{folder.count}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Account foot -->
+          <div class="mt-4 flex items-center gap-2 border-t border-[var(--app-menu-border)] pt-2.5 px-1">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--app-menu-selected-bg)] font-mono text-[10px] font-bold text-[var(--app-menu-selected-text)]">
+              I
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-[11px] font-medium text-[var(--app-menu-text)]">icyleaf@omawarden.dev</p>
+              <p class="truncate font-mono text-[10px] text-[var(--app-muted)]">vault.icyleaf.com</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right workspace column -->
+        <div id="app-preview-workspace" class="flex min-w-0 flex-1 flex-col bg-[var(--app-menu-bg)]">
+          <!-- 1. SearchHeader -->
+          <div class="flex items-center gap-2 border-b border-[var(--app-menu-border)] px-3 py-2">
+            <button
+              type="button"
+              data-testid="sidebar-toggle"
+              aria-expanded="true"
+              aria-controls="app-preview-sidebar"
+              aria-label={copy.preview.sidebarToggleLabel}
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] text-[var(--app-muted)] sm:text-[var(--app-menu-selected-text)] transition-colors hover:bg-[var(--app-menu-selected-bg)]/40 cursor-pointer"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M9 3v18" />
+              </svg>
+            </button>
+            <div class="relative flex-1 min-w-0">
+              <input
+                type="search"
+                id="preview-search-input"
+                placeholder={copy.preview.searchPlaceholder}
+                aria-label={copy.preview.searchPlaceholder}
+                class="h-7 w-full rounded-lg border border-[var(--app-menu-border)] bg-[var(--app-popups-bg)] px-2.5 text-xs text-[var(--app-menu-text)] placeholder:text-[var(--app-muted)] focus:border-[var(--app-menu-selected-text)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- 2. CategoryTabBar -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] px-3 py-2">
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label={copy.preview.vaultsHeading}>
+              {copy.preview.tabs.map((tab, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-category-tab={tab.id}
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] transition-colors cursor-pointer',
+                    index === 0
+                      ? 'border-[var(--app-menu-border)] bg-[var(--app-menu-selected-bg)] font-semibold text-[var(--app-menu-selected-text)]'
+                      : 'border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] font-medium text-[var(--text-secondary)] hover:bg-[var(--app-menu-selected-bg)]/40 hover:text-[var(--app-menu-text)]',
+                  ]}
+                >
+                  <span>{tab.label}</span>
+                  <span class="font-mono text-[10px] opacity-75">{tab.count}</span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-label="Create item"
+              class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] text-xs text-[var(--app-menu-selected-text)] hover:bg-[var(--app-menu-selected-bg)]/40 cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+
+          <!-- 3. ContentPanes: VaultItemList + ItemInspector -->
+          <div class="flex flex-1 flex-col gap-[10px] p-[10px] md:flex-row min-h-0">
+            <!-- VaultItemList -->
+            <div
+              data-testid="app-item-list"
+              class="flex flex-col overflow-hidden rounded-[10px] border border-[var(--app-popups-border)] bg-[var(--app-popups-bg)] md:w-[40%] md:shrink-0"
+            >
+              <div class="flex items-center justify-between gap-2 border-b border-[var(--app-popups-border)] px-3 py-2.5">
+                <span class="text-xs font-bold text-[var(--app-popups-text)]">
+                  {copy.preview.vaultItemsHeading}
+                </span>
+                <span id="preview-item-count" class="font-mono text-[11px] text-[var(--app-muted)]">
+                  {sampleItems.length} of {sampleItems.length}
+                </span>
+              </div>
+
+              <div class="flex-1 space-y-1.5 p-2">
+                {sampleItems.map((item, index) => (
+                  <button
+                    type="button"
+                    data-testid={item.testId}
+                    data-item-id={item.id}
+                    data-item-type={item.type}
+                    data-item-folder={item.folder}
+                    data-item-favorite={item.favorite ? 'true' : 'false'}
+                    data-item-search={`${item.title} ${item.subtitle}`.toLowerCase()}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'flex w-full items-start justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors cursor-pointer',
+                      index === 0
+                        ? 'bg-[var(--app-popups-selected-bg)]'
+                        : 'hover:bg-[var(--app-popups-selected-bg)]/40',
+                    ]}
+                  >
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-semibold text-[var(--app-popups-text)]">{item.title}</p>
+                      <p class="truncate font-mono text-[11px] text-[var(--app-muted)]">{item.subtitle}</p>
+                    </div>
+                    <span
+                      class:list={[
+                        'shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium',
+                        item.type === 'ssh'
+                          ? 'border-[var(--app-info)]/40 text-[var(--app-info)]'
+                          : item.type === 'card'
+                            ? 'border-[var(--app-warning)]/40 text-[var(--app-warning)]'
+                            : item.type === 'identity'
+                              ? 'border-[var(--app-menu-selected-text)]/40 text-[var(--app-menu-selected-text)]'
+                              : item.type === 'note'
+                                ? 'border-[var(--app-muted)]/60 text-[var(--app-muted)]'
+                                : 'border-[var(--app-success)]/40 text-[var(--app-success)]',
+                      ]}
+                    >
+                      {item.badge}
+                    </span>
+                  </button>
+                ))}
+                <p id="preview-empty-hint" class="hidden px-2 py-6 text-center text-xs text-[var(--app-muted)]">
+                  No items match this filter.
+                </p>
+              </div>
+            </div>
+
+            <!-- ItemInspector -->
+            <div
+              data-testid="app-detail-pane"
+              class="flex min-w-0 flex-1 flex-col justify-between rounded-[10px] border border-[var(--app-popups-border)] bg-[var(--app-popups-bg)] p-3.5"
+            >
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2 border-b border-[var(--app-popups-border)] pb-2.5">
+                  <div class="min-w-0">
+                    <p id="detail-type" class="font-mono text-[10px] uppercase tracking-wider text-[var(--app-popups-selected-text)]">
+                      {copy.preview.labels.itemTypeLogin}
+                    </p>
+                    <h2 id="detail-title" class="truncate text-sm font-semibold text-[var(--app-popups-text)]">
+                      {initialItem.title}
+                    </h2>
+                  </div>
+                </div>
+
+                <!-- Login detail fields -->
+                <div id="detail-login-fields" class="space-y-2.5">
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.username}
+                    </p>
+                    <p id="detail-username" class="truncate font-mono text-xs text-[var(--app-popups-text)]">
+                      {initialItem.username}
+                    </p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <div class="min-w-0">
+                      <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                        {copy.preview.labels.password}
+                      </p>
+                      <p id="detail-password" class="truncate font-mono text-xs text-[var(--app-popups-text)]">
+                        ••••••••••••
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      id="detail-password-toggle"
+                      aria-pressed="false"
+                      aria-label={locale === 'zh' ? '显示或隐藏密码' : 'Reveal or hide password'}
+                      class="shrink-0 rounded border border-[var(--app-popups-border)] bg-[var(--app-popups-bg)] px-2 py-1 font-mono text-[10px] text-[var(--app-popups-text)] hover:bg-[var(--app-popups-selected-bg)]/40 cursor-pointer"
+                    >
+                      {copy.preview.labels.reveal}
+                    </button>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-success)]/40 bg-[var(--app-menu-bg)] px-2.5 py-2">
+                    <div class="flex items-center justify-between">
+                      <p class="font-mono text-[10px] uppercase text-[var(--app-success)]">
+                        {copy.preview.labels.totp}
+                      </p>
+                      <p class="font-mono text-[10px] text-[var(--app-muted)]">
+                        {copy.preview.labels.expiresIn}{' '}
+                        <span id="detail-totp-countdown" data-testid="totp-countdown" class="font-semibold text-[var(--app-warning)]">
+                          24s
+                        </span>
+                      </p>
+                    </div>
+                    <p
+                      id="detail-totp-code"
+                      data-testid="totp-code"
+                      class="mt-1 font-mono text-base font-bold tracking-widest text-[var(--app-popups-text)]"
+                    >
+                      {initialItem.totpCode}
+                    </p>
+                    <div class="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--app-popups-border)]">
+                      <div
+                        id="detail-totp-bar"
+                        class="h-full bg-[var(--app-success)] transition-all duration-500"
+                        style="width: 80%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.uri}
+                    </p>
+                    <p id="detail-uri" class="truncate font-mono text-xs text-[var(--app-popups-selected-text)]">
+                      {initialItem.uri}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card detail fields (hidden initially) -->
+                <div id="detail-card-fields" class="hidden space-y-2.5">
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.cardholderName}
+                    </p>
+                    <p id="detail-card-holder" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.brand}
+                    </p>
+                    <p id="detail-card-brand" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.cardNumber}
+                    </p>
+                    <p id="detail-card-number" class="font-mono text-xs text-[var(--app-popups-selected-text)]"></p>
+                  </div>
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.expiration}
+                    </p>
+                    <p id="detail-card-exp" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+                </div>
+
+                <!-- Identity detail fields (hidden initially) -->
+                <div id="detail-identity-fields" class="hidden space-y-2.5">
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.fullName}
+                    </p>
+                    <p id="detail-identity-name" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.email}
+                    </p>
+                    <p id="detail-identity-email" class="font-mono text-xs text-[var(--app-popups-selected-text)]"></p>
+                  </div>
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.company}
+                    </p>
+                    <p id="detail-identity-company" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+                </div>
+
+                <!-- Secure Note detail fields (hidden initially) -->
+                <div id="detail-note-fields" class="hidden space-y-2.5">
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-2">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.notes}
+                    </p>
+                    <p id="detail-note-body" class="mt-1 font-mono text-xs leading-relaxed text-[var(--app-popups-text)]"></p>
+                  </div>
+                </div>
+
+                <!-- SSH Key detail fields (hidden initially) -->
+                <div id="detail-ssh-fields" class="hidden space-y-2.5">
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.keyType}
+                    </p>
+                    <p id="detail-ssh-type" class="font-mono text-xs text-[var(--app-popups-text)]"></p>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.fingerprint}
+                    </p>
+                    <p
+                      id="detail-ssh-fingerprint"
+                      data-testid="ssh-fingerprint"
+                      class="break-all font-mono text-xs text-[var(--app-popups-selected-text)]"
+                    ></p>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-success)]/40 bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-success)]">
+                      {copy.preview.labels.agentStatus}
+                    </p>
+                    <p
+                      id="detail-ssh-agent"
+                      data-testid="ssh-agent-status"
+                      class="mt-0.5 font-mono text-xs text-[var(--app-popups-text)]"
+                    ></p>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.publicKey}
+                    </p>
+                    <p
+                      id="detail-ssh-pubkey"
+                      data-testid="ssh-public-key"
+                      class="truncate font-mono text-xs text-[var(--app-popups-text)]"
+                    ></p>
+                  </div>
+
+                  <div class="rounded-md border border-[var(--app-popups-border)] bg-[var(--app-menu-bg)] px-2.5 py-1.5">
+                    <p class="font-mono text-[10px] uppercase text-[var(--app-muted)]">
+                      {copy.preview.labels.exportPath}
+                    </p>
+                    <p id="detail-ssh-export" class="truncate font-mono text-xs text-[var(--app-muted)]"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. FooterBar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--app-menu-border)] bg-[var(--app-menu-bg)] px-3 py-1.5 text-[10px]">
+            <div class="flex flex-wrap items-center gap-1">
+              {copy.preview.footerActions.map((act) => (
+                <span class="inline-flex items-center gap-1 rounded border border-[var(--app-menu-border)] bg-[var(--app-popups-bg)] px-1.5 py-0.5 text-[var(--app-menu-text)]">
+                  <span class="font-medium">{act.label}</span>
+                  <span class="hidden font-mono text-[9px] text-[var(--app-muted)] sm:inline">{act.shortcut}</span>
+                </span>
+              ))}
+            </div>
+            <div class="flex items-center gap-2.5 font-mono text-[var(--app-muted)]">
+              <span data-testid="preview-theme-badge">Theme: Dark</span>
+              <span>{copy.preview.engineStatus}</span>
+              <span class="hidden sm:inline">{copy.preview.daemonVersion}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="hero-preview-data"
+    set:html={JSON.stringify({ items: sampleItems, labels: copy.preview.labels })}
+  />
+
+  <script is:inline>
+    (function () {
+      var dataEl = document.getElementById('hero-preview-data');
+      var preview = document.getElementById('omawarden-app-preview');
+      if (!dataEl || !preview) return;
+
+      var payload = JSON.parse(dataEl.textContent || '{}');
+      var items = payload.items || [];
+      var labels = payload.labels || {};
+
+      var activeItemId = items[0] ? items[0].id : '';
+      var activeFolder = 'all';
+      var activeCategory = 'all';
+      var searchQuery = '';
+      var passwordRevealed = false;
+      var totpRemaining = 24;
+      var totpSwapped = false;
+
+      var sidebar = document.getElementById('app-preview-sidebar');
+      var sidebarToggle = preview.querySelector('[data-testid="sidebar-toggle"]');
+      var themeBadge = preview.querySelector('[data-testid="preview-theme-badge"]');
+      var searchInput = document.getElementById('preview-search-input');
+      var itemCountEl = document.getElementById('preview-item-count');
+      var emptyHintEl = document.getElementById('preview-empty-hint');
+
+      var itemButtons = Array.prototype.slice.call(preview.querySelectorAll('[data-item-id]'));
+      var folderButtons = Array.prototype.slice.call(preview.querySelectorAll('[data-folder-btn]'));
+      var tabButtons = Array.prototype.slice.call(preview.querySelectorAll('[data-category-tab]'));
+
+      var detailType = document.getElementById('detail-type');
+      var detailTitle = document.getElementById('detail-title');
+      var loginFields = document.getElementById('detail-login-fields');
+      var cardFields = document.getElementById('detail-card-fields');
+      var identityFields = document.getElementById('detail-identity-fields');
+      var noteFields = document.getElementById('detail-note-fields');
+      var sshFields = document.getElementById('detail-ssh-fields');
+
+      var detailUsername = document.getElementById('detail-username');
+      var detailPassword = document.getElementById('detail-password');
+      var passwordToggle = document.getElementById('detail-password-toggle');
+      var detailTotpCode = document.getElementById('detail-totp-code');
+      var detailTotpCountdown = document.getElementById('detail-totp-countdown');
+      var detailTotpBar = document.getElementById('detail-totp-bar');
+      var detailUri = document.getElementById('detail-uri');
+
+      var detailCardHolder = document.getElementById('detail-card-holder');
+      var detailCardBrand = document.getElementById('detail-card-brand');
+      var detailCardNumber = document.getElementById('detail-card-number');
+      var detailCardExp = document.getElementById('detail-card-exp');
+
+      var detailIdentityName = document.getElementById('detail-identity-name');
+      var detailIdentityEmail = document.getElementById('detail-identity-email');
+      var detailIdentityCompany = document.getElementById('detail-identity-company');
+
+      var detailNoteBody = document.getElementById('detail-note-body');
+
+      var detailSshType = document.getElementById('detail-ssh-type');
+      var detailSshFingerprint = document.getElementById('detail-ssh-fingerprint');
+      var detailSshAgent = document.getElementById('detail-ssh-agent');
+      var detailSshPubkey = document.getElementById('detail-ssh-pubkey');
+      var detailSshExport = document.getElementById('detail-ssh-export');
+
+      function syncThemeBadge() {
+        var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        if (themeBadge) {
+          themeBadge.textContent = theme === 'light' ? 'Theme: Light' : 'Theme: Dark';
+        }
+      }
+
+      syncThemeBadge();
+      var observer = new MutationObserver(syncThemeBadge);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      function findItem(id) {
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === id) return items[i];
+        }
+        return items[0];
+      }
+
+      function renderDetail() {
+        var item = findItem(activeItemId);
+        if (!item) return;
+
+        if (detailTitle) detailTitle.textContent = item.title;
+
+        itemButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-item-id') === item.id;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.classList.toggle('bg-[var(--app-popups-selected-bg)]', isSelected);
+        });
+
+        [loginFields, cardFields, identityFields, noteFields, sshFields].forEach(function (el) {
+          if (el) el.classList.add('hidden');
+        });
+
+        if (item.type === 'login') {
+          if (detailType) detailType.textContent = labels.itemTypeLogin || 'Login';
+          if (loginFields) loginFields.classList.remove('hidden');
+
+          if (detailUsername) detailUsername.textContent = item.username || '';
+          if (detailPassword) {
+            detailPassword.textContent = passwordRevealed ? (item.password || '') : '••••••••••••';
+          }
+          if (passwordToggle) {
+            passwordToggle.textContent = passwordRevealed ? (labels.hide || 'Hide') : (labels.reveal || 'Reveal');
+          }
+          if (detailTotpCode) {
+            detailTotpCode.textContent = totpSwapped ? (item.totpNextCode || item.totpCode || '') : (item.totpCode || '');
+          }
+          if (detailUri) detailUri.textContent = item.uri || '';
+        } else if (item.type === 'card') {
+          if (detailType) detailType.textContent = labels.itemTypeCard || 'Card';
+          if (cardFields) cardFields.classList.remove('hidden');
+
+          if (detailCardHolder) detailCardHolder.textContent = item.cardholderName || '';
+          if (detailCardBrand) detailCardBrand.textContent = item.brand || '';
+          if (detailCardNumber) detailCardNumber.textContent = item.cardNumber || '';
+          if (detailCardExp) detailCardExp.textContent = item.expiration || '';
+        } else if (item.type === 'identity') {
+          if (detailType) detailType.textContent = labels.itemTypeIdentity || 'Identity';
+          if (identityFields) identityFields.classList.remove('hidden');
+
+          if (detailIdentityName) detailIdentityName.textContent = item.fullName || '';
+          if (detailIdentityEmail) detailIdentityEmail.textContent = item.email || '';
+          if (detailIdentityCompany) detailIdentityCompany.textContent = item.company || '';
+        } else if (item.type === 'note') {
+          if (detailType) detailType.textContent = labels.itemTypeNote || 'Secure Note';
+          if (noteFields) noteFields.classList.remove('hidden');
+
+          if (detailNoteBody) detailNoteBody.textContent = item.notes || '';
+        } else {
+          if (detailType) detailType.textContent = labels.itemTypeSsh || 'SSH Key';
+          if (sshFields) sshFields.classList.remove('hidden');
+
+          if (detailSshType) detailSshType.textContent = item.keyType || '';
+          if (detailSshFingerprint) detailSshFingerprint.textContent = item.fingerprint || '';
+          if (detailSshAgent) detailSshAgent.textContent = item.agentStatus || '';
+          if (detailSshPubkey) detailSshPubkey.textContent = item.publicKey || '';
+          if (detailSshExport) detailSshExport.textContent = item.exportPath || '';
+        }
+      }
+
+      function applyFilters() {
+        var firstVisibleId = null;
+        var activeStillVisible = false;
+        var visibleCount = 0;
+
+        itemButtons.forEach(function (btn) {
+          var folder = btn.getAttribute('data-item-folder');
+          var type = btn.getAttribute('data-item-type');
+          var isFav = btn.getAttribute('data-item-favorite') === 'true';
+          var searchHay = btn.getAttribute('data-item-search') || '';
+
+          var matchesFolder =
+            activeFolder === 'all' ||
+            (activeFolder === 'favorites' && isFav) ||
+            (activeFolder !== 'trash' && folder === activeFolder);
+          var matchesCategory = activeCategory === 'all' || type === activeCategory;
+          var matchesQuery = !searchQuery || searchHay.indexOf(searchQuery) !== -1;
+          var visible = matchesFolder && matchesCategory && matchesQuery;
+
+          btn.classList.toggle('hidden', !visible);
+          if (visible) {
+            visibleCount += 1;
+            var id = btn.getAttribute('data-item-id');
+            if (!firstVisibleId) firstVisibleId = id;
+            if (id === activeItemId) activeStillVisible = true;
+          }
+        });
+
+        if (itemCountEl) {
+          itemCountEl.textContent = visibleCount + ' of ' + visibleCount;
+        }
+        if (emptyHintEl) {
+          emptyHintEl.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        if (!activeStillVisible && firstVisibleId) {
+          activeItemId = firstVisibleId;
+          passwordRevealed = false;
+        }
+        renderDetail();
+      }
+
+      itemButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeItemId = btn.getAttribute('data-item-id') || activeItemId;
+          passwordRevealed = false;
+          renderDetail();
+        });
+      });
+
+      folderButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFolder = btn.getAttribute('data-folder-btn') || 'all';
+          folderButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-[var(--app-popups-selected-bg)]', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('text-[var(--app-popups-selected-text)]', active);
+          });
+          applyFilters();
+        });
+      });
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-category-tab') || 'all';
+          tabButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-[var(--app-menu-selected-bg)]', active);
+            b.classList.toggle('text-[var(--app-menu-selected-text)]', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('bg-[var(--app-menu-bg)]', !active);
+            b.classList.toggle('text-[var(--text-secondary)]', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = (searchInput.value || '').trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      if (passwordToggle) {
+        passwordToggle.addEventListener('click', function () {
+          passwordRevealed = !passwordRevealed;
+          passwordToggle.setAttribute('aria-pressed', passwordRevealed ? 'true' : 'false');
+          renderDetail();
+        });
+      }
+
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function () {
+          var isCollapsed = sidebar.getAttribute('data-collapsed') === 'true';
+          var nextCollapsed = !isCollapsed;
+          sidebar.setAttribute('data-collapsed', nextCollapsed ? 'true' : 'false');
+          sidebar.classList.toggle('sm:hidden', nextCollapsed);
+          sidebar.classList.toggle('sm:flex', !nextCollapsed);
+          sidebarToggle.classList.toggle('sm:text-[var(--app-muted)]', nextCollapsed);
+          sidebarToggle.classList.toggle('sm:text-[var(--app-menu-selected-text)]', !nextCollapsed);
+          sidebarToggle.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+        });
+      }
+
+      setInterval(function () {
+        totpRemaining -= 1;
+        if (totpRemaining <= 0) {
+          totpRemaining = 30;
+          totpSwapped = !totpSwapped;
+        }
+        if (detailTotpCountdown) {
+          detailTotpCountdown.textContent = totpRemaining + 's';
+        }
+        if (detailTotpBar) {
+          detailTotpBar.style.width = Math.round((totpRemaining / 30) * 100) + '%';
+        }
+        var current = findItem(activeItemId);
+        if (current && current.type === 'login' && detailTotpCode) {
+          detailTotpCode.textContent = totpSwapped
+            ? (current.totpNextCode || current.totpCode || '')
+            : (current.totpCode || '');
+        }
+      }, 1000);
+
+      var guideOverlay = document.getElementById('preview-guide-overlay');
+      var guideDismiss = document.getElementById('preview-guide-dismiss');
+
+      function dismissGuide() {
+        if (!guideOverlay || guideOverlay.dataset.dismissed === 'true') return;
+        guideOverlay.dataset.dismissed = 'true';
+        guideOverlay.classList.add('opacity-0', 'hidden');
+        guideOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      if (guideDismiss) {
+        guideDismiss.addEventListener('click', dismissGuide);
+      }
+
+      var previewRoot = document.getElementById('omawarden-app-preview');
+      if (previewRoot) {
+        previewRoot.addEventListener('click', dismissGuide, { once: true });
+      }
+
+      renderDetail();
+    })();
+  </script>
+</section>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1b26" />
+      <stop offset="100%" stop-color="#24283b" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7aa2f7" />
+      <stop offset="100%" stop-color="#7dcfff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tokyo Night Dark Canvas -->
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+  <rect x="32" y="32" width="1136" height="566" rx="20" fill="none" stroke="#3b4261" stroke-width="2" />
+
+  <!-- Subtle top accent bar -->
+  <rect x="32" y="32" width="1136" height="6" rx="3" fill="url(#accent-grad)" />
+
+  <!-- Brand badge -->
+  <rect x="88" y="96" width="64" height="64" rx="14" fill="#292e42" stroke="#3b4261" stroke-width="2" />
+  <text x="120" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#7aa2f7">OW</text>
+  <text x="174" y="138" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#c0caf5">Omawarden</text>
+
+  <!-- Alpha pill -->
+  <rect x="88" y="196" width="220" height="36" rx="18" fill="#292e42" stroke="#e0af68" stroke-opacity="0.5" stroke-width="1.5" />
+  <circle cx="110" cy="214" r="5" fill="#e0af68" />
+  <text x="126" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#e0af68">Early-stage / Alpha</text>
+
+  <!-- Main Headline -->
+  <text x="88" y="310" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" fill="#c0caf5" letter-spacing="-1">Omawarden App</text>
+  <text x="88" y="368" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" fill="#a9b1d6">Zero-Knowledge Bitwarden Desktop Client &amp; Rust Engine</text>
+
+  <!-- Feature pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">
+    <rect x="88" y="426" width="166" height="42" rx="8" fill="#292e42" stroke="#3b4261" stroke-width="1.5" />
+    <text x="171" y="453" text-anchor="middle" fill="#9ece6a">Live TOTP</text>
+
+    <rect x="270" y="426" width="196" height="42" rx="8" fill="#292e42" stroke="#3b4261" stroke-width="1.5" />
+    <text x="368" y="453" text-anchor="middle" fill="#7dcfff">SSH Key Agent</text>
+
+    <rect x="482" y="426" width="212" height="42" rx="8" fill="#292e42" stroke="#3b4261" stroke-width="1.5" />
+    <text x="588" y="453" text-anchor="middle" fill="#7aa2f7">Omawarden Engine</text>
+
+    <rect x="710" y="426" width="212" height="42" rx="8" fill="#292e42" stroke="#3b4261" stroke-width="1.5" />
+    <text x="816" y="453" text-anchor="middle" fill="#c0caf5">Linux &amp; macOS</text>
+  </g>
+
+  <!-- Domain footer -->
+  <text x="88" y="546" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#737aa2">omawarden.icyleaf.com · Pure Rust · Zero-Knowledge</text>
+</svg>

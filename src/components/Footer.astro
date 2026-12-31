@@ -1,0 +1,30 @@
+---
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      copyright: '© 2026 Omawarden · 开源软件 · 遵循各仓库许可协议',
+    }
+  : {
+      copyright: '© 2026 Omawarden · Open-source software · Licensed per repository',
+    };
+---
+
+<footer
+  data-testid="site-footer"
+  class="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-8 text-sm text-[var(--text-secondary)]"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-2 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
+      <p>{copy.copyright}</p>
+      <p class="font-mono">
+        Omawarden · Omawarden App · Omawarden Engine · Omawarden CLI · Overlay
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,399 @@
+---
+import { installCopy } from '../i18n/install';
+import CommandCopyBlock from './CommandCopyBlock.astro';
+
+interface Props {
+  locale: 'en' | 'zh';
+}
+
+const { locale } = Astro.props;
+const t = installCopy[locale];
+const releasesUrl = 'https://github.com/omawarden/omawarden-app/releases/latest';
+const prereqUrl = 'https://github.com/omawarden/omawarden-app#prerequisites';
+
+const paruCmd = 'paru -S omawarden-app-git-bin';
+const yayCmd = 'yay -S omawarden-app-git-bin';
+const appImageCmd = 'chmod +x omawarden-app-*.AppImage && ./omawarden-app-*.AppImage';
+const tarballCmd = 'tar -xzf omawarden-app-*.tar.gz && ./omawarden-app-*/Omawarden';
+const xcodeCmd = 'xcode-select --install';
+const cloneCmd = 'git clone https://github.com/omawarden/omawarden-app.git && cd omawarden-app';
+---
+
+<section id="install" class="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl space-y-3">
+        <p class="text-xs font-semibold tracking-widest uppercase text-[var(--accent-primary)]">
+          {t.eyebrow}
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          {t.heading}
+        </h2>
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          {t.subheading}
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)]">
+          {t.releaseNote}
+        </span>
+
+        <div
+          class="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+          role="tablist"
+          aria-label={locale === 'zh' ? '选择操作系统' : 'Operating system'}
+        >
+          <button
+            type="button"
+            role="tab"
+            id="install-tab-linux"
+            aria-controls="install-panel-linux"
+            aria-selected="true"
+            data-os-tab="linux"
+            class="cursor-pointer rounded-md bg-[var(--accent-primary)] px-4 py-1.5 text-sm font-semibold text-[var(--bg-primary)] transition-colors"
+          >
+            {t.tabs.linux}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="install-tab-macos"
+            aria-controls="install-panel-macos"
+            aria-selected="false"
+            data-os-tab="macos"
+            class="cursor-pointer rounded-md px-4 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+          >
+            {t.tabs.macos}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <!-- Linux Panel -->
+      <div
+        role="tabpanel"
+        id="install-panel-linux"
+        aria-labelledby="install-tab-linux"
+        data-testid="install-panel-linux"
+        data-os-panel="linux"
+        class="space-y-6"
+      >
+        <div class="grid gap-6 lg:grid-cols-3">
+          <!-- AUR Card -->
+          <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="min-w-0 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                  {t.linux.aurTitle}
+                </h3>
+                <span class="rounded border border-[var(--accent-green)]/30 bg-[var(--accent-green)]/10 px-2 py-0.5 text-xs font-medium text-[var(--accent-green)]">
+                  {t.linux.aurBadge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.linux.aurDescription}
+              </p>
+
+              <div class="space-y-2.5">
+                <CommandCopyBlock
+                  label={t.linux.paruLabel}
+                  command={paruCmd}
+                  testId="copy-aur-paru"
+                  ariaLabel={locale === 'zh' ? '复制 paru 安装命令' : 'Copy paru install command'}
+                  copyLabel={t.copyLabel}
+                  copiedLabel={t.copiedLabel}
+                />
+                <CommandCopyBlock
+                  label={t.linux.yayLabel}
+                  command={yayCmd}
+                  testId="copy-aur-yay"
+                  ariaLabel={locale === 'zh' ? '复制 yay 安装命令' : 'Copy yay install command'}
+                  copyLabel={t.copyLabel}
+                  copiedLabel={t.copiedLabel}
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- AppImage Card -->
+          <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="min-w-0 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                  {t.linux.appImageTitle}
+                </h3>
+                <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+                  {t.linux.appImageBadge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.linux.appImageDescription}
+              </p>
+
+              <p class="font-mono text-xs text-[var(--accent-secondary)]">
+                {t.linux.appImageArch}
+              </p>
+
+              <CommandCopyBlock
+                label={t.linux.appImageCmdLabel}
+                command={appImageCmd}
+                testId="copy-appimage"
+                ariaLabel={locale === 'zh' ? '复制 AppImage 运行命令' : 'Copy AppImage run command'}
+                copyLabel={t.copyLabel}
+                copiedLabel={t.copiedLabel}
+              />
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+              <a
+                href={releasesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <span>{t.linux.appImageCta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Tarball Card -->
+          <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="min-w-0 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                  {t.linux.tarballTitle}
+                </h3>
+                <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+                  {t.linux.tarballBadge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.linux.tarballDescription}
+              </p>
+
+              <p class="font-mono text-xs text-[var(--text-muted)]">
+                {t.linux.appImageArch}
+              </p>
+
+              <CommandCopyBlock
+                label={t.linux.tarballCmdLabel}
+                command={tarballCmd}
+                testId="copy-tarball"
+                ariaLabel={locale === 'zh' ? '复制压缩包解压运行命令' : 'Copy tarball extract and run command'}
+                copyLabel={t.copyLabel}
+                copiedLabel={t.copiedLabel}
+              />
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+              <a
+                href={releasesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <span>{t.linux.tarballCta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="text-xs text-[var(--text-muted)]">
+          {t.linux.runtimeNote}
+        </p>
+      </div>
+
+      <!-- macOS Panel -->
+      <div
+        role="tabpanel"
+        id="install-panel-macos"
+        aria-labelledby="install-tab-macos"
+        data-testid="install-panel-macos"
+        data-os-panel="macos"
+        hidden
+      >
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <div class="grid gap-8 lg:grid-cols-2">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-xl font-semibold text-[var(--text-primary)]">
+                  {t.macos.title}
+                </h3>
+                <span class="rounded border border-[var(--accent-amber)]/40 bg-[var(--accent-amber)]/10 px-2.5 py-0.5 text-xs font-medium text-[var(--accent-amber)]">
+                  {t.macos.badge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.macos.description}
+              </p>
+
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  {t.macos.prereqTitle}
+                </p>
+                <ul class="space-y-2">
+                  {t.macos.prereqs.map((item) => (
+                    <li class="flex items-baseline justify-between gap-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2 text-sm">
+                      <span class="font-mono font-medium text-[var(--text-primary)]">{item.name}</span>
+                      <span class="text-xs text-[var(--text-muted)]">{item.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex min-w-0 flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <CommandCopyBlock
+                  label={t.macos.xcodeCmdLabel}
+                  command={xcodeCmd}
+                  testId="copy-macos-xcode"
+                  ariaLabel={locale === 'zh' ? '复制 Xcode Command Line Tools 安装命令' : 'Copy Xcode Command Line Tools command'}
+                  copyLabel={t.copyLabel}
+                  copiedLabel={t.copiedLabel}
+                  labelClass="text-xs font-medium text-[var(--text-muted)]"
+                  containerClass="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
+                />
+                <CommandCopyBlock
+                  label={t.macos.cloneCmdLabel}
+                  command={cloneCmd}
+                  testId="copy-macos-clone"
+                  ariaLabel={locale === 'zh' ? '复制克隆并构建命令' : 'Copy clone and build command'}
+                  copyLabel={t.copyLabel}
+                  copiedLabel={t.copiedLabel}
+                  labelClass="text-xs font-medium text-[var(--text-muted)]"
+                  containerClass="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
+                />
+              </div>
+
+              <div class="pt-2">
+                <a
+                  href={prereqUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+                >
+                  <span>{t.macos.cta}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('install');
+    if (!root) return;
+
+    var tabs = root.querySelectorAll('[data-os-tab]');
+    var panels = root.querySelectorAll('[data-os-panel]');
+
+    function selectOs(os) {
+      tabs.forEach(function (tab) {
+        var isActive = tab.getAttribute('data-os-tab') === os;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          tab.classList.add('bg-[var(--accent-primary)]', 'text-[var(--bg-primary)]', 'font-semibold');
+          tab.classList.remove('text-[var(--text-secondary)]', 'font-medium');
+        } else {
+          tab.classList.remove('bg-[var(--accent-primary)]', 'text-[var(--bg-primary)]', 'font-semibold');
+          tab.classList.add('text-[var(--text-secondary)]', 'font-medium');
+        }
+      });
+
+      panels.forEach(function (panel) {
+        var isMatch = panel.getAttribute('data-os-panel') === os;
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function detectOs() {
+      var platform = (navigator.platform || '').toLowerCase();
+      var ua = (navigator.userAgent || '').toLowerCase();
+      if (platform.indexOf('mac') !== -1 || ua.indexOf('macintosh') !== -1 || ua.indexOf('mac os x') !== -1) {
+        return 'macos';
+      }
+      return 'linux';
+    }
+
+    selectOs(detectOs());
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var targetOs = tab.getAttribute('data-os-tab');
+        if (targetOs) {
+          selectOs(targetOs);
+        }
+      });
+    });
+
+    function copyWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(function () {
+          return execCommandCopy(text);
+        });
+      }
+      return execCommandCopy(text);
+    }
+
+    function execCommandCopy(text) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) resolve();
+          else reject(new Error('execCommand copy failed'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    var copyButtons = root.querySelectorAll('.copy-btn');
+    copyButtons.forEach(function (btn) {
+      var resetTimer = null;
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy-text') || '';
+        var copyLabel = btn.getAttribute('data-copy-label') || 'Copy';
+        var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+
+        copyWithFallback(text).then(function () {
+          btn.setAttribute('data-copied', 'true');
+          btn.textContent = copiedLabel;
+          btn.classList.add('border-[var(--accent-green)]', 'text-[var(--accent-green)]');
+
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.removeAttribute('data-copied');
+            btn.textContent = copyLabel;
+            btn.classList.remove('border-[var(--accent-green)]', 'text-[var(--accent-green)]');
+          }, 1800);
+        });
+      });
+    });
+  })();
+</script>
